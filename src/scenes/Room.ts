@@ -28,7 +28,6 @@ export class Room extends Phaser.Scene {
   private sprites = new Map<string, Phaser.GameObjects.Image>();
   private marks = new Map<string, Phaser.GameObjects.Container>();
   private npcTimers: Phaser.Time.TimerEvent[] = [];
-  private wheelEl?: HTMLElement;
   private busyAction = false;
 
   constructor() { super('Room'); }
@@ -189,11 +188,11 @@ export class Room extends Phaser.Scene {
       wheel.appendChild(btn);
     });
     scrim.addEventListener('pointerdown', e => { e.stopPropagation(); this.closeWheel(); });
-    root.append(scrim, wheel); this.wheelEl = scrim;
+    root.append(scrim, wheel);
     this.wheelParts = [scrim, wheel];
   }
   private wheelParts: HTMLElement[] = [];
-  private closeWheel() { this.wheelParts.forEach(e => e.remove()); this.wheelParts = []; this.wheelEl = undefined; }
+  private closeWheel() { this.wheelParts.forEach(e => e.remove()); this.wheelParts = []; }
 
   // ------------------------------------------------------------------ actions
   private standPos(p: PropDef): [number, number] {
@@ -257,11 +256,15 @@ export class Room extends Phaser.Scene {
     const r = await runTask(task, { noHints });
     this.refreshMarks();
     if (!r.solved) return;
-    await this.celebrate(p);
-    if (task.outro) await this.say(task.outro);
-    if (tid === 'lab_sources') await this.afterLab();
-    else if (tid === 'finale_test') await this.afterFinale();
-    else await this.checkChapterDone();
+    // keep the HUD (map / notebook) and the room quiet until the celebration, crystal and scene change are over
+    uiState.block();
+    try {
+      await this.celebrate(p);
+      if (task.outro && !was) await this.say(task.outro);
+      if (tid === 'lab_sources') { if (!was || !save.data.introSeen) await this.afterLab(); }
+      else if (tid === 'finale_test') await this.afterFinale();
+      else await this.checkChapterDone();
+    } finally { uiState.unblock(); }
   }
 
   private buildFinaleTask(): TaskDef {
@@ -296,6 +299,10 @@ export class Room extends Phaser.Scene {
     if (save.data.chaptersDone.includes(ch.id)) return;
     await this.say(ch.outro);
     await this.awardCrystal(ch.id);
+    // chapters can be played in any order, so count what has actually been found
+    const n = save.data.crystals.length;
+    const line = n >= 4 ? 'All four crystals! Let’s get back to the lab, Professor!' : n === 3 ? 'Three down, just one to go!' : n === 2 ? 'That’s two! Two more to find!' : 'One down, three to go!';
+    await this.say([{ who: 'elia', text: line, mood: 'proud' }]);
     this.go('Map');
   }
 

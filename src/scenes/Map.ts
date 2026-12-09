@@ -1,16 +1,12 @@
 import Phaser from 'phaser';
 import { layer, h } from '../ui/stage';
-import { url } from '../assets';
 import { sound } from '../systems/audio';
 import { save } from '../systems/save';
 import { hud } from '../ui/hud';
 import { dialogue } from '../ui/dialogue';
 import { openNotebook } from '../ui/notebook';
 import { CHAPTERS, CHAPTER_ORDER } from '../data/chapters';
-import { TASK_BY_ID } from '../data/tasks';
 import { W, H } from '../config';
-
-const EMBLEM: Record<string, string> = { egypt: 'emblem_1', ice: 'emblem_2', pirate: 'emblem_3', castle: 'emblem_4' };
 
 export class MapScene extends Phaser.Scene {
   private ui?: HTMLElement;
@@ -32,7 +28,6 @@ export class MapScene extends Phaser.Scene {
       const label = h('div', 'map-label', `${c.name}<br><span style="font-size:24px">${c.subtitle}</span>`);
       label.style.left = c.portal.x + 'px'; label.style.top = c.portal.y + 150 + 'px';
       this.ui!.append(btn, label);
-      void EMBLEM;
     });
     const all = save.data.crystals.length >= 4;
     const foot = h('div', 'title-buttons'); foot.style.bottom = '22px';
@@ -51,7 +46,6 @@ export class MapScene extends Phaser.Scene {
         ? [{ who: 'prof', text: 'All four crystals! Back to the lab, Elia. The machine needs a final Test Check!', mood: 'proud' }]
         : [{ who: 'prof', text: 'Four glowing portals, four stray crystals! Tap a time portal and let’s go!', mood: 'manic' }]);
     }
-    void TASK_BY_ID; void url;
   }
   private go(scene: string, data?: any) {
     this.cameras.main.fadeOut(300);

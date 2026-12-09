@@ -6,7 +6,7 @@ const q = (ref: string, qu: string, options: string[], answer: number, explain: 
 export const QUIZBANK: QuizQ[] = [
   // ---- 1.1 / 1.3 light travel and seeing
   q('1.1/1.3', 'Which of these is a SOURCE of light?', ['The Moon', 'A mirror', 'A lit candle', 'A white wall'], 2, 'A candle makes its own light. The Moon, mirrors and walls only reflect light from other sources.'),
-  q('1.1/1.3', 'How does light travel?', ['In curved lines', 'In straight lines', 'In zig-zags', 'In circles'], 1, 'Light travels in straight lines. That is why we can’t see round corners and why shadows have sharp edges.'),
+  q('1.1/1.3', 'How does light travel?', ['In curved lines', 'In straight lines', 'In zig-zags', 'In circles'], 1, 'Light travels in straight lines. That is why we can’t see round corners, and why an object that blocks light makes a shadow.'),
   q('1.1/1.3', 'When you draw a light ray diagram, what must you always do?', ['Use a ruler and add arrows', 'Draw freehand with no arrows', 'Use a curved line', 'Colour it in'], 0, 'Light ray diagrams are drawn with a ruler (straight lines) and must include arrows to show the direction light travels.'),
   q('1.1/1.3', 'We can see a book because…', ['The book makes its own light', 'Light reflects off the book into our eyes', 'Our eyes send out light', 'The book absorbs all light'], 1, 'The book is not a source; it reflects light from a source, and that light enters our eyes.'),
   // ---- 1.2 / 1.4 reflection
@@ -15,7 +15,7 @@ export const QUIZBANK: QuizQ[] = [
   q('1.2/1.4', 'Why can’t you see your face in a stone wall?', ['Stone absorbs all light', 'Rough surfaces scatter light in many directions', 'Stone is a light source', 'Stone is transparent'], 1, 'Rough objects scatter light into many directions, so no clear image forms.'),
   q('1.2/1.4', 'A ray hits a mirror at an angle of incidence of 35°. What is the angle of reflection?', ['70°', '55°', '35°', '0°'], 2, 'They are always equal, so it is 35°.'),
   // ---- 1.5 periscope
-  q('1.5', 'A simple periscope uses…', ['Two mirrors in a tube', 'One lens', 'A glass block', 'A prism only'], 0, 'A periscope has two parallel mirrors, angled at 45°, so light bends twice and we can see over obstacles.'),
+  q('1.5', 'A simple periscope uses…', ['Two mirrors in a tube', 'One lens', 'A glass block', 'A prism only'], 0, 'A periscope has two parallel mirrors, angled at 45°, so light is reflected twice and we can see over obstacles.'),
   q('1.5', 'What is a periscope used for?', ['Seeing over or around an obstacle', 'Making things bigger', 'Measuring temperature', 'Making shadows'], 0, 'It lets you see over walls and around corners, for example from a submarine.'),
   q('1.5', 'In a periscope each mirror is tilted at…', ['10°', '45°', '90°', '0°'], 1, 'Mirrors at 45° turn the light ray through a right angle each time.'),
   // ---- 2.1 heat and temperature

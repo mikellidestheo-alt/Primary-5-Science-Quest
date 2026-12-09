@@ -30,7 +30,8 @@ export function mountSequence(root: HTMLElement, o: SeqOpts, api: PuzzleApi) {
     const row = el('div', ''); row.style.cssText = 'display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap';
     slots.forEach((s, i) => {
       const slot = el('div', ''); slot.style.cssText = 'text-align:center';
-      slot.appendChild(el('div', '', `<span class="chip">${o.slotLabels?.[i] ?? i + 1}</span>`));
+      const lab = o.slotLabels?.[i] ?? String(i + 1);
+      slot.appendChild(el('div', '', `<span class="chip" style="${lab ? '' : 'visibility:hidden'}">${lab || '·'}</span>`));
       const box = el('div', ''); box.style.cssText = `width:${cardW + 8}px;height:${cardH + 8}px;border:4px dashed var(--ink-soft);border-radius:20px;margin-top:4px;display:grid;place-items:center;background:#fffdf4`;
       if (s) { const c = mk(byId[s], wrongIdx.has(i) ? 'wrong' : ''); c.onclick = () => { slots[i] = null; wrongIdx.clear(); sound.tap(); render(); }; box.appendChild(c); }
       slot.appendChild(box); row.appendChild(slot);

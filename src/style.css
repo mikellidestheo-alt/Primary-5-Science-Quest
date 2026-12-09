@@ -33,6 +33,9 @@ body { font-family: var(--body-font); color: var(--ink); touch-action: manipulat
 #ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; pointer-events: none; overflow: hidden; }
 #ui .layer { position: absolute; inset: 0; pointer-events: none; }
 #ui .layer > * { pointer-events: auto; }
+/* fixed stacking order, whatever order the layers get created in */
+#ui .layer.title{z-index:1} #ui .layer.map{z-index:2} #ui .layer.hud{z-index:3} #ui .layer.tips{z-index:4} #ui .layer.wheel{z-index:5}
+#ui .layer.dialogue{z-index:6} #ui .layer.panel{z-index:7} #ui .layer.msgs{z-index:8} #ui .layer.loading{z-index:9}
 #ui img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
 
 #rotate-hint { display: none; position: fixed; inset: 0; z-index: 99; background: #1b1330ee; color: #fff; font: 700 28px var(--body-font); text-align: center; align-items: center; justify-content: center; }
@@ -134,6 +137,8 @@ body { font-family: var(--body-font); color: var(--ink); touch-action: manipulat
 .opt:hover { background: #fff7d6; } .opt:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .opt.right { background: #b9f2b3; border-color: var(--green-d); } .opt.wrong { background: #ffc4bb; border-color: var(--red-d); opacity: .7; animation: shake .4s; }
 .opt[disabled] { cursor: default; }
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.opt-grid .opt { margin: 4px 0; display: flex; align-items: center; }
 .seg { display: inline-flex; border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; }
 .seg button { font: 600 22px var(--body-font); padding: 10px 18px; border: 0; background: #fff; cursor: pointer; color: var(--ink); min-height: 52px; }
 .seg button + button { border-left: 4px solid var(--ink); }

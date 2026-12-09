@@ -36,7 +36,7 @@ export function mountQuiz(root: HTMLElement, o: QuizOpts, api: PuzzleApi) {
         if (answered) return; sound.unlock();
         if (o2.i === q.answer) {
           answered = true; b.classList.add('right'); btns.forEach(x => (x.disabled = true));
-          if (test) { save.recordAnswer([q.ref], firstTry); if (!firstTry) api.mark(false, []); if (firstTry) right++; else missed.push(q); }
+          if (test) { if (firstTry) { save.recordAnswer([q.ref], true); right++; } else missed.push(q); }
           else { if (firstTry) right++; else missed.push(q); api.right(q.explain, [q.ref]); feedback.innerHTML = '✅ ' + q.explain; }
           if (test) sound.click();
           const n = el('button', 'btn green small', idx + 1 >= qs.length ? 'Finish ▶' : 'Next ▶'); n.onclick = () => { idx++; render(); };
@@ -49,7 +49,9 @@ export function mountQuiz(root: HTMLElement, o: QuizOpts, api: PuzzleApi) {
       };
       return b;
     });
-    btns.forEach(b => col.appendChild(b)); col.appendChild(feedback); col.appendChild(nextWrap);
+    // answers in a 2x2 grid so all four, the feedback and the Next button fit without scrolling
+    const grid = el('div', 'opt-grid'); btns.forEach(b => grid.appendChild(b));
+    col.appendChild(grid); col.appendChild(feedback); col.appendChild(nextWrap);
     body.appendChild(col); wrap.append(head, body);
   };
 

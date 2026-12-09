@@ -72,6 +72,8 @@ class AudioSys {
   private fileCache = new Map<string, AudioBuffer | null>();
   private noiseBuf: AudioBuffer | null = null;
   private want: TrackId | null = null;
+  /** gain of the loop that is playing now, so stingers can duck it */
+  private loopGain: GainNode | null = null;
 
   /** call from any user gesture */
   unlock() {
@@ -144,7 +146,14 @@ class AudioSys {
     this.tryFile(`stinger_${id}`).then(buf => {
       if (!this.ctx) return;
       if (buf) {
-        const s = this.ctx.createBufferSource(); s.buffer = buf; s.connect(this.musicGain.gain.value > 0 ? this.sfxGain : this.sfxGain); s.start();
+        // stingers are music, so they follow the Music switch; the loop ducks underneath and comes back after
+        const ctx = this.ctx; const s = ctx.createBufferSource(); s.buffer = buf; s.connect(this.musicGain); s.start();
+        const lg = this.loopGain;
+        if (lg) {
+          const t = ctx.currentTime;
+          lg.gain.cancelScheduledValues(t); lg.gain.setTargetAtTime(0.12, t, 0.08);
+          lg.gain.setTargetAtTime(1, t + Math.max(0.5, buf.duration - 0.4), 0.4);
+        }
         return;
       }
       const seq: Record<StingerId, number[]> = {
@@ -184,8 +193,8 @@ class AudioSys {
     if (buf) {
       const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
       const g = ctx.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
-      src.connect(g); g.connect(this.musicGain); src.start();
-      this.stopMusicFn = () => { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); try { src.stop(ctx.currentTime + 1.2); } catch { /* */ } };
+      src.connect(g); g.connect(this.musicGain); src.start(); this.loopGain = g;
+      this.stopMusicFn = () => { if (this.loopGain === g) this.loopGain = null; g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); try { src.stop(ctx.currentTime + 1.2); } catch { /* */ } };
       return;
     }
     this.stopMusicFn = this.startSynth(TRACKS[track]);
@@ -193,7 +202,7 @@ class AudioSys {
 
   private startSynth(t: SynthTrack): () => void {
     const ctx = this.ctx!;
-    const bus = ctx.createGain(); bus.gain.value = 0; bus.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.0); bus.connect(this.musicGain);
+    const bus = ctx.createGain(); bus.gain.value = 0; bus.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.0); bus.connect(this.musicGain); this.loopGain = bus;
     const stepDur = 60 / t.bpm / 4;
     let step = 0; let next = ctx.currentTime + 0.1; let alive = true;
     const midi = (deg: number) => {
@@ -217,7 +226,7 @@ class AudioSys {
     };
     const timer = window.setInterval(sched, 60); sched();
     return () => {
-      alive = false; clearInterval(timer);
+      alive = false; clearInterval(timer); if (this.loopGain === bus) this.loopGain = null;
       bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
       setTimeout(() => bus.disconnect(), 1500);
     };

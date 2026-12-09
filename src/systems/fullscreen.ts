@@ -47,8 +47,10 @@ export const fullscreen = {
   /** enter on the very first tap (a user gesture is required), once per page load */
   autoOnFirstTap() {
     if (this.standalone || !this.supported) return;
-    const go = () => {
+    const go = (e: Event) => {
       window.removeEventListener('click', go, true); window.removeEventListener('touchend', go, true);
+      // if the first tap IS the full screen button, let the button do it (otherwise both would fire)
+      if ((e.target as Element | null)?.closest?.('[data-a=fs]')) return;
       if (this.autoWanted && !this.isOn) void this.enter();
     };
     window.addEventListener('click', go, true); window.addEventListener('touchend', go, true);

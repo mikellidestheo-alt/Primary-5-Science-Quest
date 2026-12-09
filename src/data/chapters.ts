@@ -24,7 +24,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
       L('elia', 'It’s so dark in here, Professor. I can’t see anything!', 'scared'),
       L('prof', 'Of course! Torches are banned by the Pharaoh. We’ll have to be clever with LIGHT.', 'manic')
     ],
-    outro: [L('pharaoh', 'You have lit my tomb with nothing but a mirror! Take the crystal, clever child.'), L('elia', 'Yellow crystal, found! One down, three to go!', 'proud')],
+    outro: [L('pharaoh', 'You have lit my tomb with nothing but a mirror! Take the crystal, clever child.'), L('elia', 'The yellow crystal! We found it!', 'proud')],
     rooms: [
       {
         id: 'egypt1', bg: 'bg_egypt_corridor', floor: [480, 690], music: 'egypt', start: { elia: [200, 600], prof: [90, 630] },
@@ -55,7 +55,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
       L('elia', 'Look, the battery is frozen inside that big ice block!', 'surprised'),
       L('prof', 'We need heat! But which things give out heat, and how hot is hot enough?', 'manic')
     ],
-    outro: [L('mammoth', 'Trumpety-toot! (The ice is melting! Thank you!)'), L('elia', 'Blue crystal found! Two down!', 'proud')],
+    outro: [L('mammoth', 'Trumpety-toot! (The ice is melting! Thank you!)'), L('elia', 'The blue crystal! We found it!', 'proud')],
     rooms: [
       {
         id: 'ice1', bg: 'bg_ice_cave', floor: [480, 690], music: 'ice', start: { elia: [200, 610], prof: [90, 630] },
@@ -84,7 +84,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
       L('elia', 'But we’re stranded with only salty sea water to drink.', 'sad'),
       L('prof', 'And the washing won’t dry. Science to the rescue!', 'manic')
     ],
-    outro: [L('captain', 'Arr! Fresh water and dry socks! Take the crystal, me hearties!'), L('elia', 'Green crystal found! Three down!', 'proud')],
+    outro: [L('captain', 'Arr! Fresh water and dry socks! Take the crystal, me hearties!'), L('elia', 'The green crystal! We found it!', 'proud')],
     rooms: [
       {
         id: 'pirate1', bg: 'bg_pirate_beach', floor: [470, 690], music: 'pirate', start: { elia: [200, 610], prof: [90, 640] },
@@ -115,7 +115,7 @@ export const CHAPTERS: Record<string, ChapterDef> = {
       L('elia', 'But the show is a flop, the window is the wrong colour and the sundial’s broken!', 'surprised'),
       L('prof', 'Shadows, colour and light measurements. This is my specialty!', 'manic')
     ],
-    outro: [L('king', 'Splendid! The finest shadow show in the kingdom! Take the crystal!'), L('elia', 'All four crystals! Let’s head home, Professor!', 'proud')],
+    outro: [L('king', 'Splendid! The finest shadow show in the kingdom! Take the crystal!'), L('elia', 'The red crystal! We found it!', 'proud')],
     rooms: [
       {
         id: 'castle1', bg: 'bg_castle_hall', floor: [470, 690], music: 'castle', start: { elia: [200, 610], prof: [90, 640] },

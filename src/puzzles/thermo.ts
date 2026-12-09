@@ -24,14 +24,14 @@ export const thermometer: PuzzleFactory = (root, p, api) => {
     if (major) { const tx = svgEl('text', { x: 62, y: y + 7, 'text-anchor': 'end', 'font-size': 20, 'font-weight': 700, fill: '#4a2c1a' }, svg); tx.textContent = String(t); }
   }
   svgEl('text', { x: 190, y: 30, 'font-size': 26, 'font-weight': 800, fill: '#4a2c1a' }, svg).textContent = '°C';
-  let anim = 0;
+  let anim = 0; let timer = 0; let locked = false;
   const setLevel = (t: number) => {
     const target = tempToFill(t, min, max) * h; let cur = 0; cancelAnimationFrame(anim);
     const step = () => { cur += (target - cur) * 0.12 + 0.5; if (cur > target) cur = target; fill.setAttribute('y', String(bot - cur)); fill.setAttribute('height', String(cur)); if (cur < target) anim = requestAnimationFrame(step); };
     step();
   };
   const render = () => {
-    const q = rounds[r]; right.innerHTML = '';
+    const q = rounds[r]; right.innerHTML = ''; locked = false;
     right.appendChild(el('div', '', `<span class="chip">Reading ${r + 1} of ${rounds.length}</span>`));
     right.appendChild(el('div', '', `<div style="font:600 27px/1.25 var(--body-font);margin:8px 0">${q.scene}</div><div style="font:500 22px var(--body-font);margin-bottom:6px">What temperature does the thermometer show?</div>`));
     setLevel(q.temp);
@@ -40,11 +40,12 @@ export const thermometer: PuzzleFactory = (root, p, api) => {
     opts.forEach(v => {
       const b = el('button', 'opt', `${v} °C`); b.style.textAlign = 'center';
       b.onclick = () => {
-        sound.unlock();
+        sound.unlock(); if (locked) return;
         if (v === q.temp) {
+          locked = true;
           b.classList.add('right'); [...grid.children].forEach(c => ((c as HTMLButtonElement).disabled = true));
           api.right(`Yes — ${q.temp} °C. Count the small marks: each one is 2 °C.`);
-          setTimeout(() => { r++; if (r >= rounds.length) api.solve('Thermometer expert!'); else render(); }, 900);
+          timer = window.setTimeout(() => { r++; if (r >= rounds.length) api.solve('Thermometer expert!'); else render(); }, 900);
         } else { b.classList.add('wrong'); b.disabled = true; api.wrong('Look at where the red liquid stops. Big numbers are every 10 °C; each small mark is 2 °C.'); }
       };
       grid.appendChild(b);
@@ -52,5 +53,5 @@ export const thermometer: PuzzleFactory = (root, p, api) => {
     right.appendChild(grid);
   };
   render();
-  return { destroy() { cancelAnimationFrame(anim); } };
+  return { destroy() { cancelAnimationFrame(anim); clearTimeout(timer); } };
 };

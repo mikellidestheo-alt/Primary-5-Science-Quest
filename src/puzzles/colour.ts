@@ -25,7 +25,7 @@ const SHOW: Record<string, string> = { black: '#14101a', white: '#fffbe6', red: 
  * params.rounds: [{ obj, goal, text }], params.finalQuiz?: QuizQ[]
  */
 export const colourFilter: PuzzleFactory = (root, p, api) => {
-  const rounds: { obj: string; goal: string; text: string }[] = p.rounds; let r = 0; let light = 'white';
+  const rounds: { obj: string; goal: string; text: string }[] = p.rounds; let r = 0; let light = 'white'; let busy = false; let timer = 0;
   const wrap = el('div', ''); wrap.style.cssText = 'flex:1;display:flex;gap:26px;min-height:0'; root.appendChild(wrap);
   const left = el('div', ''); left.style.cssText = 'width:380px;text-align:center'; wrap.appendChild(left);
   const right = el('div', ''); right.style.cssText = 'flex:1;display:flex;flex-direction:column;gap:10px;min-height:0'; wrap.appendChild(right);
@@ -39,12 +39,13 @@ export const colourFilter: PuzzleFactory = (root, p, api) => {
       if (p.finalQuiz) { left.style.display = 'none'; api.hideCheck(); mountQuiz(right, { questions: p.finalQuiz, heading: 'Colour check' }, api); } else api.solve();
       return;
     }
-    const ro = rounds[r]; const o = OBJ[ro.obj];
+    const ro = rounds[r]; const o = OBJ[ro.obj]; light = 'white'; busy = false;
     right.appendChild(el('div', '', `<span class="chip">Challenge ${r + 1} of ${rounds.length}</span><div style="font:600 26px/1.25 var(--body-font);margin-top:6px">${ro.text}</div>`));
     const row = el('div', ''); row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px';
     Object.entries(LIGHTS).forEach(([k, l]) => {
       const b = el('button', 'opt', `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;background:${l.css};border:3px solid var(--ink);vertical-align:middle;margin-right:10px"></span>${l.name}`);
-      b.onclick = () => { light = k; sound.tap(); show(); row.querySelectorAll('button').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); };
+      if (k === light) b.classList.add('picked');
+      b.onclick = () => { if (busy) return; light = k; sound.tap(); show(); row.querySelectorAll('button').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); };
       row.appendChild(b);
     });
     right.appendChild(row);
@@ -58,9 +59,11 @@ export const colourFilter: PuzzleFactory = (root, p, api) => {
   render();
   return {
     check() {
+      if (busy || r >= rounds.length) return { ok: false, partial: true, msg: 'Nice! Here comes the next one…' };
       const ro = rounds[r]; const o = OBJ[ro.obj]; const name = describeColour(seenColour(o.rgb, LIGHTS[light].rgb));
-      if (name === ro.goal) { r++; setTimeout(render, 700); return { ok: false, partial: true, msg: name === 'black' ? 'Black! The object only reflects its own colour — with no light of that colour, there’s nothing to reflect.' : `Yes, it looks ${name}. Objects reflect their own colour of light and soak up the rest.` }; }
+      if (name === ro.goal) { r++; busy = true; api.setCanCheck(false); timer = window.setTimeout(render, 800); return { ok: false, partial: true, msg: name === 'black' ? 'Black! The object only reflects its own colour — with no light of that colour, there’s nothing to reflect.' : `Yes, it looks ${name}. Objects reflect their own colour of light and soak up the rest.` }; }
       return { ok: false, msg: `That makes it look ${name}, not ${ro.goal}. Think: a coloured object reflects only its own colour of light.` };
-    }
+    },
+    destroy() { clearTimeout(timer); }
   };
 };

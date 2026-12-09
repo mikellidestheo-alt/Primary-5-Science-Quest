@@ -70,7 +70,7 @@ export const shadowSlider: PuzzleFactory = (root, p, api) => {
   const upd = () => {
     hour = Number(hs.value); const el_ = sunElevation(hour, season); const len = Math.min(460, shadowLength(stickH, el_));
     const east = hour < 12 ? -1 : 1; // sun in east in the morning -> shadow points west (right)
-    const frac = (hour - 6) / 12; const sx = 80 + frac * 840; const sy = ground - 40 - Math.sin(Math.PI * frac) * (season === 'summer' ? 190 : 80) ;
+    const frac = (hour - 6) / 12; const sx = 80 + frac * 840; const sy = ground - 40 - Math.sin(Math.PI * frac) * (season === 'summer' ? 160 : 75);
     sun.setAttribute('cx', String(sx)); sun.setAttribute('cy', String(sy));
     const dir = hour < 12 ? 1 : -1; void east;
     shadowLine.setAttribute('x2', String(stickX + dir * len)); shadowLine.setAttribute('y2', String(ground));

@@ -116,7 +116,12 @@ export class Character {
       this.scene.tweens.add({ targets: this.sprite, scaleY: this.sprite.scaleY * (open ? 1.03 : 1), duration: 80, yoyo: true });
     } });
   }
-  talkEnd() { this.talkTimer?.remove(); this.talkTimer = undefined; if (!this.busy) { this.setPose('idle'); } }
+  talkEnd() {
+    const wasTalking = !!this.talkTimer;
+    this.talkTimer?.remove(); this.talkTimer = undefined;
+    // talkStart() stops any walk (and its tweens), so bring the idle sway back afterwards
+    if (!this.busy) { this.setPose('idle'); if (wasTalking) this.startIdle(); }
+  }
 
   destroy() { this.stopWalk(); this.talkEnd(); this.idleTween?.stop(); this.sprite.destroy(); this.shadow.destroy(); }
 }

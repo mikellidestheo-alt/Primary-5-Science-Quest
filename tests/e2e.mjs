@@ -85,6 +85,47 @@ async function solve(page, task) {
     await page.evaluate(() => { document.querySelectorAll('.scrim,.pz').forEach(e => e.remove()); window.__eliaDebug.uiState.blocking = 0; });
   }
 
+  // ---- regression checks from the audit
+  const reset = () => page.evaluate(() => { document.querySelectorAll('.scrim,.pz').forEach(e => e.remove()); window.__eliaDebug.uiState.blocking = 0; window.__eliaDebug.save.reset(); });
+  const open = async id => { await reset(); await page.evaluate(id => { window.__eliaDebug.runTask(id); }, id); await page.waitForSelector('.pz', { timeout: 5000 }); };
+  const isDone = id => page.evaluate(id => window.__eliaDebug.save.isDone(id), id);
+  if (!process.env.ONLY) {
+    // closing the panel while the "correct!" timer is pending must not complete the task
+    await open('ice_thermo');
+    const t1 = tasks.find(t => t.id === 'ice_thermo');
+    await page.locator('.opt', { hasText: new RegExp(`^${t1.puzzle.rounds[0].temp} °C$`) }).click(); await page.click('[data-a=close]');
+    await page.waitForTimeout(1200); ok(!(await isDone('ice_thermo')) && !(await page.locator('.pz').count()), 'closing mid-timer does not complete a task');
+    ok(await page.evaluate(() => window.__eliaDebug.uiState.blocking === 0), 'closing a panel releases input');
+    // double-tapping the right particle diagram must not skip a phase
+    await open('ice_particles');
+    const setRange = v => page.evaluate(v => { const e = document.querySelector('.pz-body input[type=range]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, String(v));
+    await setRange(50); await page.click('[data-a=check]'); await page.waitForTimeout(150); await setRange(115); await page.click('[data-a=check]'); await page.waitForTimeout(150);
+    const gas = page.locator('.pz-body .card:has(img[src*="gas"])').first(); await gas.click(); await gas.click({ force: true }).catch(() => {}); await gas.click({ force: true }).catch(() => {});
+    await page.waitForTimeout(1400);
+    ok((await page.locator('.pz-body .card:has(img[src*="solid"])').count()) === 1 && /ICE/.test(await page.locator('.pz-body').innerText()), 'double tap on a particle card does not skip the next question');
+    // double-pressing Check in the colour puzzle must not skip or crash
+    await open('ca_colour');
+    await page.locator('.opt', { hasText: 'Blue light' }).first().click(); await page.click('[data-a=check]'); await page.click('[data-a=check]'); await page.click('[data-a=check]');
+    await page.waitForTimeout(1000);
+    ok(/Challenge 2 of/.test(await page.locator('.pz-body').innerText()), 'double Check in colour puzzle moves on exactly one round');
+    // the mirror can be turned by DRAGGING its orange handle (not just the buttons)
+    await open('eg_sunbeam');
+    const label = () => page.locator('.pz-body svg text', { hasText: 'i =' }).first().textContent();
+    const before = await label();
+    const hd = page.locator('.pz-body svg circle[style*="grab"]').first(); const hb = await hd.boundingBox();
+    await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2); await page.mouse.down();
+    for (let k = 1; k <= 12; k++) await page.mouse.move(hb.x + hb.width / 2 - k * 4, hb.y + hb.height / 2 - k * 9);
+    await page.mouse.up();
+    await page.waitForTimeout(100); const after = await label();
+    const ang = s => Number((s.match(/i = (-?\d+)/) || [])[1]);
+    ok(Math.abs(ang(after) - ang(before)) >= 15, `mirror handle drag turns the mirror several steps (${before} -> ${after})`);
+    // the ✕ on the success screen acts like Continue
+    await open('lab_sources'); const lt = tasks.find(t => t.id === 'lab_sources'); await solve(page, lt);
+    await page.click('[data-a=close]'); await page.waitForTimeout(200);
+    ok(!(await page.locator('.pz').count()) && await isDone('lab_sources'), '✕ after a win closes the panel and keeps the result');
+    await reset();
+  }
+
   // real gameplay: title -> lab intro -> tap machine -> wheel -> Use -> task -> map
   await page.evaluate(() => { window.__eliaDebug.save.reset(); window.__eliaDebug.goto('Title'); }); await page.waitForTimeout(600);
   await page.click('[data-a=play]');
@@ -110,6 +151,10 @@ async function solve(page, task) {
   }
   await page.waitForFunction(() => window.__eliaDebug.save.data.crystals.includes('egypt'), null, { timeout: 15000 });
   ok(true, 'egypt chapter complete -> crystal awarded');
+  await page.waitForSelector('.dlg', { timeout: 6000 });
+  await page.waitForTimeout(1500);
+  ok(/One down, three to go/.test(await page.locator('.dlg .txt').first().textContent().catch(() => '')), 'first crystal gets the "one down" line');
+  await skipDlg();
   await page.waitForFunction(() => window.__game.scene.getScenes(true).some(s => s.scene.key === 'Map'), null, { timeout: 15000 });
 
   // finale: weighted test, then ending

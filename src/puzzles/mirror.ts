@@ -12,7 +12,7 @@ export const mirrorAngle: PuzzleFactory = (root, p, api) => {
     ? { ...targetFromSolution(src, dir, mirrors, p.solution, p.target.dist), r: p.target.r ?? 34 }
     : { x: p.target.x, y: p.target.y, r: p.target.r ?? 34 };
   const STEP = 5;
-  let solved = false; let timer = 0;
+  let solved = false; let timer = 0; let dragEnd: (() => void) | null = null;
 
   const bar = el('div', ''); bar.style.cssText = 'display:flex;gap:16px;align-items:center;margin-bottom:6px;flex-wrap:wrap';
   mirrors.forEach((m, i) => {
@@ -27,6 +27,7 @@ export const mirrorAngle: PuzzleFactory = (root, p, api) => {
   root.appendChild(bar);
   const holder = el('div', ''); holder.style.cssText = 'flex:1;min-height:0'; root.appendChild(holder);
   const svg = svgEl('svg', { viewBox: '0 0 1000 340', class: 'pz-svg', preserveAspectRatio: 'xMidYMid meet' }); holder.appendChild(svg);
+  if (p.dark) svg.style.background = '#3a2d4a';   // fill the letterbox bars too, not just the viewBox
   const defs = svgEl('defs', {}, svg);
   const grad = svgEl('linearGradient', { id: 'mirgrad', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   svgEl('stop', { offset: '0', 'stop-color': '#e8fbff' }, grad); svgEl('stop', { offset: '1', 'stop-color': '#8fd3ea' }, grad);
@@ -66,13 +67,16 @@ export const mirrorAngle: PuzzleFactory = (root, p, api) => {
         const hd = svgEl('circle', { cx: b.x, cy: b.y, r: 17, fill: '#ff8a2a', stroke: '#4a2c1a', 'stroke-width': 5, style: 'cursor:grab;touch-action:none' }, g);
         svgEl('text', { x: b.x, y: b.y + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', style: 'pointer-events:none' }, g).textContent = '⟳';
         hd.addEventListener('pointerdown', e => {
-          e.stopPropagation(); sound.unlock(); hd.setPointerCapture(e.pointerId);
+          // the handle is redrawn on every step (render() clears gMirrors), so follow the drag on window, not on the handle
+          e.stopPropagation(); e.preventDefault(); sound.unlock(); const pid = e.pointerId;
           const mv = (ev: PointerEvent) => {
+            if (ev.pointerId !== pid) return;
             const pt = svgPoint(svg, ev); let ang = deg(Math.atan2(pt.y - m.y, pt.x - m.x));
             ang = Math.round(ang / STEP) * STEP; if (ang !== m.angle) { m.angle = ang; sound.tap(); render(); }
           };
-          const up = () => { hd.removeEventListener('pointermove', mv); hd.removeEventListener('pointerup', up); };
-          hd.addEventListener('pointermove', mv); hd.addEventListener('pointerup', up);
+          const up = (ev: PointerEvent) => { if (ev.pointerId !== pid) return; window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); dragEnd = null; };
+          dragEnd?.(); dragEnd = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+          window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
         });
       }
     });
@@ -89,6 +93,6 @@ export const mirrorAngle: PuzzleFactory = (root, p, api) => {
   return {
     check() { const tr = traceRay(src, dir, mirrors); return pathHits(tr.points, target, target.r)
       ? { ok: true, msg: 'Bullseye!' } : { ok: false, msg: 'The beam isn’t reaching the target yet. Remember: the angle going IN equals the angle going OUT.' }; },
-    destroy() { clearTimeout(timer); }
+    destroy() { clearTimeout(timer); dragEnd?.(); }
   };
 };

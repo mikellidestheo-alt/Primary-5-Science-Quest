@@ -11,7 +11,7 @@ const COLOUR: Record<MatterState, string> = { solid: '#8fd8ff', liquid: '#4aa8ff
 /** Heat slider drives an animated particle box (solid / liquid / gas), then pick the matching particle diagram. */
 export const particleSlider: PuzzleFactory = (root, p, api) => {
   const phases: { kind: 'set' | 'pick' | 'quiz'; goal?: MatterState; text: string }[] = p.phases;
-  let phase = 0; let temp = p.start ?? -15; let raf = 0; let dead = false;
+  let phase = 0; let temp = p.start ?? -15; let raf = 0; let dead = false; let nextTimer = 0;
   const W = 460, H = 300, N = 30, cols = 6;
   const wrap = el('div', ''); wrap.style.cssText = 'flex:1;display:flex;gap:22px;min-height:0'; root.appendChild(wrap);
   const left = el('div', ''); left.style.cssText = 'width:480px'; wrap.appendChild(left);
@@ -71,12 +71,12 @@ export const particleSlider: PuzzleFactory = (root, p, api) => {
     if (ph.kind === 'set') { ctrl.style.display = ''; api.setCanCheck(true); }
     else if (ph.kind === 'pick') {
       ctrl.style.display = 'none'; api.hideCheck();
-      const row = el('div', ''); row.style.cssText = 'display:flex;gap:12px;justify-content:center';
+      const row = el('div', ''); row.style.cssText = 'display:flex;gap:12px;justify-content:center'; let picked = false;
       (['solid', 'liquid', 'gas'] as MatterState[]).sort(() => Math.random() - 0.5).forEach(s => {
         const c = el('div', 'card'); c.style.cssText = 'width:168px;height:190px;cursor:pointer'; c.innerHTML = `<img src="${url(diagrams[s])}" alt="">`;
         c.onclick = () => {
-          sound.unlock();
-          if (s === ph.goal) { c.classList.add('right'); api.right('Yes! ' + (s === 'gas' ? 'Gas particles are far apart and move fast.' : s === 'liquid' ? 'Liquid particles touch but can slide past each other.' : 'Solid particles are packed tightly in fixed places.')); setTimeout(() => { phase++; startPhase(); }, 1100); }
+          sound.unlock(); if (picked || c.classList.contains('wrong')) return;   // a double tap must not skip the next phase
+          if (s === ph.goal) { picked = true; c.classList.add('right'); api.right('Yes! ' + (s === 'gas' ? 'Gas particles are far apart and move fast.' : s === 'liquid' ? 'Liquid particles touch but can slide past each other.' : 'Solid particles are packed tightly in fixed places.')); nextTimer = window.setTimeout(() => { if (dead) return; phase++; startPhase(); }, 1100); }
           else { c.classList.add('wrong'); api.wrong('Look at how close together the particles are, and how much room they have to move.'); }
         };
         row.appendChild(c);
@@ -95,6 +95,6 @@ export const particleSlider: PuzzleFactory = (root, p, api) => {
       if (st === ph.goal) { phase++; startPhase(); return { ok: false, partial: true, msg: ph.goal === 'liquid' ? 'The ice melted into water — the particles gained energy and can slide around.' : ph.goal === 'gas' ? 'Steam! Lots of heat energy, so the particles fly far apart.' : 'Frozen again: less heat energy, so the particles move closer together and stay put.' }; }
       return { ok: false, msg: `Not yet — right now it’s a ${st}. ${ph.goal === 'liquid' ? 'Ice melts at 0 °C and water boils at 100 °C, so aim between them.' : ph.goal === 'gas' ? 'Water boils (turns to gas) at 100 °C.' : 'Water freezes at 0 °C or below.'}` };
     },
-    destroy() { dead = true; cancelAnimationFrame(raf); }
+    destroy() { dead = true; cancelAnimationFrame(raf); clearTimeout(nextTimer); }
   };
 };

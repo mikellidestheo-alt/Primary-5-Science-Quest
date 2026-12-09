@@ -49,15 +49,15 @@ export const TASKS: TaskDef[] = [
     {
       id: 'eg_sunbeam', title: 'Sunbeam into the Tomb', refs: ['1.2/1.4'],
       prompt: 'The chamber is pitch dark! Turn the bronze mirror so the sunbeam bounces onto the sun symbol on the wall. Remember the law of reflection.',
-      puzzle: { type: 'mirrorAngle', dark: true, source: { x: 100, y: 230, dir: { x: 1, y: 0.3 }, img: 'prop_pi_sun', size: 130 }, mirrors: [{ x: 420, y: 326, len: 190, angle: 25 }], solution: [-20], target: { fromSolution: true, dist: 270, r: 36, img: 'prop_eg_target' }, successMsg: 'The tomb is lit!' },
+      puzzle: { type: 'mirrorAngle', dark: true, source: { x: 110, y: 151, dir: { x: 1, y: 0.3 }, img: 'prop_pi_sun', size: 130 }, mirrors: [{ x: 440, y: 250, len: 170, angle: 25 }], solution: [-5], target: { fromSolution: true, dist: 300, r: 36, img: 'prop_eg_target' }, successMsg: 'The tomb is lit!' },
       hints: ['Use the turn buttons to rotate the mirror and watch the beam move.', 'Look at the angles i and r. When are they equal?', 'Law of reflection: the angle of incidence = the angle of reflection. Turn the mirror until the beam bounces onto the target.'],
       fact: { title: 'Law of reflection', text: 'Angle of incidence = angle of reflection. A ray bounces off a mirror at the same angle it arrived.' }
     },
     {
       id: 'eg_periscope', title: 'Peek over the Guard Wall', refs: ['1.5'],
-      prompt: 'A guard wall blocks the view of the golden mask! Build a periscope: tilt BOTH mirrors so the light from the mask bends up and over the wall to Elia’s eye.',
+      prompt: 'A guard wall blocks the view of the golden mask! Build a periscope: tilt BOTH mirrors so the light from the mask bounces up and over the wall to Elia’s eye.',
       puzzle: { type: 'mirrorAngle', source: { x: 110, y: 250, dir: { x: 1, y: 0 }, img: 'prop_eg_goldmask', size: 110 }, mirrors: [{ x: 330, y: 250, len: 120, angle: 20 }, { x: 330, y: 100, len: 120, angle: 70 }], solution: [-45, -45], target: { fromSolution: true, dist: 500, r: 38, img: 'elia_p_surprised' }, obstacle: { img: 'prop_eg_guardwall', x: 560, y: 340, w: 200, h: 220 }, successMsg: 'It works! A periscope!' },
-      hints: ['Light has to turn a corner twice: first up, then across.', 'A periscope has two mirrors that are parallel to each other.', 'A periscope uses two mirrors tilted at 45°, so the light bends twice and lets you see over an obstacle.'],
+      hints: ['Light has to turn a corner twice: first up, then across.', 'A periscope has two mirrors that are parallel to each other.', 'A periscope uses two parallel mirrors tilted at 45°, so the light is reflected twice and you can see over an obstacle.'],
       fact: { title: 'Periscopes', text: 'A periscope has two parallel mirrors at 45°. Light reflects off the first, travels down the tube, and reflects off the second into your eye, so you can see over or around obstacles.' }
     },
     {
@@ -88,7 +88,7 @@ export const TASKS: TaskDef[] = [
       id: 'ice_thermo', title: 'Read the Thermometer', refs: ['2.1'],
       prompt: 'Read each thermometer carefully. Big numbers are every 10 °C, and each small mark is 2 °C.',
       puzzle: { type: 'thermometer', min: 0, max: 100, rounds: [
-        { temp: 22, scene: 'The air inside the cave is cool.' },
+        { temp: 22, scene: 'A cup of meltwater has been warming up by the fire.' },
         { temp: 46, scene: 'Warm water from the hot spring is bubbling.' },
         { temp: 84, scene: 'The soup pot over the campfire is almost boiling!' }] },
       hints: ['Find where the red liquid ends, then look at the number below it.', 'Count up from the nearest big number: each small mark is 2 °C.', 'Temperature is measured with a thermometer in degrees Celsius (°C).'],
@@ -97,7 +97,7 @@ export const TASKS: TaskDef[] = [
     {
       id: 'ice_melt', title: 'Melting Order', refs: ['2.2/2.7'],
       prompt: 'The Professor’s battery is frozen in an ice block! Different substances melt at different temperatures. Line these up from the one that melts at the LOWEST temperature to the HIGHEST.',
-      puzzle: { type: 'sequence', cardW: 150, cardH: 140, slotLabels: ['Lowest', '', '', 'Highest'], items: [
+      puzzle: { type: 'sequence', cardW: 150, cardH: 124, slotLabels: ['Lowest', '', '', 'Highest'], items: [
         { id: 'ice', img: 'prop_ice_icecube', label: 'Ice' }, { id: 'butter', img: 'prop_ice_butter', label: 'Butter' },
         { id: 'wax', img: 'prop_ice_wax', label: 'Candle wax' }, { id: 'iron', img: 'prop_ice_ironbar', label: 'Iron' }],
         order: ['ice', 'butter', 'wax', 'iron'] },
@@ -138,7 +138,7 @@ export const TASKS: TaskDef[] = [
     {
       id: 'pi_still', title: 'Make Drinking Water', refs: ['2.3/2.6'],
       prompt: 'Stranded with only salty seawater! Build a solar still. Put the steps in order, from the Sun heating the seawater to a drop of fresh water in the cup.',
-      puzzle: { type: 'sequence', cardW: 170, cardH: 150, slotLabels: ['1', '2', '3', '4'], items: [
+      puzzle: { type: 'sequence', cardW: 170, cardH: 140, slotLabels: ['1', '2', '3', '4'], items: [
         { id: 'sun', img: 'prop_pi_sun', label: 'Sun heats seawater' },
         { id: 'evap', img: 'prop_pi_bucket_seawater', label: 'Water evaporates from the surface' },
         { id: 'cond', img: 'prop_pi_plasticsheet', label: 'Vapour cools and condenses on the sheet' },
@@ -154,15 +154,15 @@ export const TASKS: TaskDef[] = [
         { id: 'salt', img: 'prop_pi_salt', label: 'Salt', bucket: 'solute' },
         { id: 'sugar', label: 'Sugar', bucket: 'solute' },
         { id: 'water', img: 'prop_pi_cup', label: 'Water', bucket: 'solvent' },
-        { id: 'cocoa', label: 'Cocoa powder', bucket: 'solute' }],
+        { id: 'coffee', label: 'Coffee granules', bucket: 'solute' }],
         buckets: [{ id: 'solute', label: 'Solute', sub: 'dissolved solid' }, { id: 'solvent', label: 'Solvent', sub: 'the liquid' }] },
-      hints: ['The solvent is the liquid. The stuff that disappears into it is the solute.', 'Water dissolves salt, sugar and cocoa powder.', 'Solutions = solvent (liquid) + solute (dissolved solid). Evaporation leaves behind the solute.'],
+      hints: ['The solvent is the liquid. The stuff that disappears into it is the solute.', 'Water dissolves salt, sugar and coffee granules.', 'Solutions = solvent (liquid) + solute (dissolved solid). Evaporation leaves behind the solute.'],
       fact: { title: 'Solutions', text: 'A solution is a solvent (liquid) with a solute (dissolved solid). When the liquid evaporates, the solute is left behind, like the salt from seawater.' }
     },
     {
       id: 'pi_cycle', title: 'Fix the Water Cycle', refs: ['2.8'],
       prompt: 'The island’s rain barrel is empty because the water cycle is jumbled up. Put the four stages in the right order, starting with evaporation.',
-      puzzle: { type: 'sequence', cardW: 170, cardH: 150, slotLabels: ['1', '2', '3', '4'], items: [
+      puzzle: { type: 'sequence', cardW: 170, cardH: 140, slotLabels: ['1', '2', '3', '4'], items: [
         { id: 'evap', img: 'prop_pi_cycle_evaporation', label: 'Evaporation' }, { id: 'cond', img: 'prop_pi_cycle_condensation', label: 'Condensation' },
         { id: 'prec', img: 'prop_pi_cycle_precipitation', label: 'Precipitation' }, { id: 'coll', img: 'prop_pi_cycle_collection', label: 'Collection' }],
         order: ['evap', 'cond', 'prec', 'coll'] },

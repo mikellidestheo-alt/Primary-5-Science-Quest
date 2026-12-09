@@ -43,6 +43,11 @@ export const dialogue = {
 async function play(lines: Line[], hooks: SayHooks) {
   const root = layer('dialogue');
   uiState.block();
+  // a tap ANYWHERE moves the conversation on, not just a tap on the speech bubble
+  const catcher = h('div', 'dlg-catch'); catcher.style.cssText = 'position:absolute;inset:0;pointer-events:auto';
+  let advanceNow: ((e?: Event) => void) | null = null;
+  catcher.addEventListener('pointerdown', e => advanceNow?.(e));
+  root.appendChild(catcher);
   try {
     for (const line of lines) {
       const sp = SPEAKERS[line.who] ?? SPEAKERS.prof;
@@ -69,16 +74,17 @@ async function play(lines: Line[], hooks: SayHooks) {
           e?.preventDefault();
           if (!done) { finishTyping(); return; }
           window.removeEventListener('keydown', onKey);
-          box.removeEventListener('pointerdown', advance);
+          box.removeEventListener('pointerdown', advance); advanceNow = null;
           resolve();
         };
         const onKey = (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') advance(e); };
-        box.addEventListener('pointerdown', advance);
+        box.addEventListener('pointerdown', advance); advanceNow = advance;
         window.addEventListener('keydown', onKey);
       });
       box.remove();
     }
   } finally {
+    catcher.remove();
     uiState.unblock();
   }
 }

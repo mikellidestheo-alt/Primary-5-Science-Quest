@@ -42,16 +42,17 @@ export function runTask(task: TaskDef, opts: RunOpts = {}): Promise<RunResult> {
     const say = panel.querySelector('.say') as HTMLElement;
     const profImg = panel.querySelector('.pz-prof img') as HTMLImageElement;
     const checkBtn = panel.querySelector('[data-a=check]') as HTMLButtonElement;
-    let wrong = 0; let hintsUsed = 0; let finished = false; let canCheck = true;
+    let wrong = 0; let hintsUsed = 0; let finished = false; let closed = false; let canCheck = true; let result: RunResult | null = null;
 
     const mood = (m: string) => { profImg.src = url(`prof_p_${m}`); };
     const api: PuzzleApi = {
       refs: task.refs,
-      mark(ok, refs) { save.recordAnswer(refs ?? task.refs, ok); if (!ok) wrong++; },
-      say(msg, kind = 'info') { say.textContent = msg; say.className = 'say ' + (kind === 'info' ? '' : kind); },
-      wrong(msg, refs) { wrong++; save.recordAnswer(refs ?? task.refs, false); sound.bad(); mood('confused'); api.say(msg, 'bad'); },
-      right(msg, refs) { save.recordAnswer(refs ?? task.refs, true); sound.good(); mood('happy'); if (msg) api.say(msg, 'good'); },
-      solve(msg) { if (finished) return; finished = true; success(msg); },
+      mark(ok, refs) { if (closed || finished) return; save.recordAnswer(refs ?? task.refs, ok); if (!ok) wrong++; },
+      say(msg, kind = 'info') { if (closed) return; say.textContent = msg; say.className = 'say ' + (kind === 'info' ? '' : kind); },
+      // every api call is ignored once the panel is closed, so a puzzle's pending timer can't solve or score a closed task
+      wrong(msg, refs) { if (closed || finished) return; wrong++; save.recordAnswer(refs ?? task.refs, false); sound.bad(); mood('confused'); api.say(msg, 'bad'); },
+      right(msg, refs) { if (closed || finished) return; save.recordAnswer(refs ?? task.refs, true); sound.good(); mood('happy'); if (msg) api.say(msg, 'good'); },
+      solve(msg) { if (finished || closed) return; finished = true; success(msg); },
       setCanCheck(v) { canCheck = v; checkBtn.style.display = ''; checkBtn.classList.toggle('disabled', !v); },
       hideCheck() { checkBtn.style.display = 'none'; }
     };
@@ -62,6 +63,7 @@ export function runTask(task: TaskDef, opts: RunOpts = {}): Promise<RunResult> {
     if (!inst.check) api.hideCheck();
 
     const close = (r: RunResult) => {
+      if (closed) return; closed = true;
       inst.destroy?.(); scrim.remove(); panel.remove(); uiState.unblock(); resolve(r);
     };
 
@@ -69,6 +71,7 @@ export function runTask(task: TaskDef, opts: RunOpts = {}): Promise<RunResult> {
       // the task itself counts as a right answer for its notes (quizzes already counted theirs)
       if (task.puzzle.type !== 'quiz') save.recordAnswer(task.refs, true);
       const stars = opts.noHints ? starsFor(wrong, 0) : starsFor(wrong, hintsUsed);
+      result = { solved: true, stars };
       if (!task.id.startsWith('practice')) save.completeTask(task.id, stars, wrong, hintsUsed);
       sound.stinger('task_win');
       inst.destroy?.();
@@ -89,10 +92,12 @@ export function runTask(task: TaskDef, opts: RunOpts = {}): Promise<RunResult> {
 
     panel.addEventListener('click', e => {
       const b = (e.target as HTMLElement).closest('button[data-a]') as HTMLElement | null;
-      if (!b || finished) return;
+      if (!b || closed) return;
       sound.unlock();
       const a = b.dataset.a;
-      if (a === 'close') { sound.click(); close({ solved: false, stars: 0 }); }
+      // after a win the ✕ works like Continue
+      if (a === 'close') { sound.click(); close(result ?? { solved: false, stars: 0 }); return; }
+      if (finished) return;
       else if (a === 'hint') {
         const hint = task.hints[Math.min(hintsUsed, task.hints.length - 1)];
         hintsUsed++; sound.pop(); mood('sneaky'); api.say('💡 ' + hint, 'info');
