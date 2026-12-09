@@ -1,0 +1,1091 @@
+{
+ "aspect": "16:9",
+ "format": "jpg",
+ "items": [
+  {
+   "id": "elia_sheet",
+   "file": "art-raw/elia_sheet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Elia_model_sheet_views_61bf4dc5.jpg"
+  },
+  {
+   "id": "prof_sheet",
+   "file": "art-raw/prof_sheet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_character_model_sheet_3a89905d.jpg"
+  },
+  {
+   "id": "machine_sheet",
+   "file": "art-raw/machine_sheet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_time_machine_design_sheet_c4557c9d.jpg"
+  },
+  {
+   "id": "elia_idle",
+   "file": "art-raw/elia_idle.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_standing_relaxed_24d0760f.jpg"
+  },
+  {
+   "id": "elia_walk_1",
+   "file": "art-raw/elia_walk_1.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_walking_right_0b21c3c2.jpg"
+  },
+  {
+   "id": "elia_walk_2",
+   "file": "art-raw/elia_walk_2.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_walking_right_b79599e2.jpg"
+  },
+  {
+   "id": "elia_walk_3",
+   "file": "art-raw/elia_walk_3.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_walking_facing_right_dadd12d1.jpg"
+  },
+  {
+   "id": "elia_walk_4",
+   "file": "art-raw/elia_walk_4.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_walking_right_side_view_bd7b23ce.jpg"
+  },
+  {
+   "id": "elia_talk_open",
+   "file": "art-raw/elia_talk_open.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_speaking_and_gesturing_6274761b.jpg"
+  },
+  {
+   "id": "elia_point",
+   "file": "art-raw/elia_point.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_pointing_right_77d5ec30.jpg"
+  },
+  {
+   "id": "elia_pickup",
+   "file": "art-raw/elia_pickup.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_crouching_and_reaching_down_278f3f7b.jpg"
+  },
+  {
+   "id": "elia_use",
+   "file": "art-raw/elia_use.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_turning_dial_12307eba.jpg"
+  },
+  {
+   "id": "elia_think",
+   "file": "art-raw/elia_think.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_thinking_with_hand_on_63dbaa12.jpg"
+  },
+  {
+   "id": "elia_cheer",
+   "file": "art-raw/elia_cheer.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_jumping_in_the_air_9cdd9eae.jpg"
+  },
+  {
+   "id": "elia_shocked",
+   "file": "art-raw/elia_shocked.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_frozen_in_shock_8807cefa.jpg"
+  },
+  {
+   "id": "elia_sad",
+   "file": "art-raw/elia_sad.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Sad_girl_with_slumped_shoulders_0f328952.jpg"
+  },
+  {
+   "id": "elia_p_happy",
+   "file": "art-raw/elia_p_happy.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_smiling_portrait_d6e33883.jpg"
+  },
+  {
+   "id": "elia_p_sad",
+   "file": "art-raw/elia_p_sad.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_looking_sad_4b201d20.jpg"
+  },
+  {
+   "id": "elia_p_surprised",
+   "file": "art-raw/elia_p_surprised.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_looking_surprised_30037dbd.jpg"
+  },
+  {
+   "id": "elia_p_thinking",
+   "file": "art-raw/elia_p_thinking.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_thinking_db495efb.jpg"
+  },
+  {
+   "id": "elia_p_cheeky",
+   "file": "art-raw/elia_p_cheeky.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_girl_smiling_with_goggles_9d73b8cb.jpg"
+  },
+  {
+   "id": "elia_p_determined",
+   "file": "art-raw/elia_p_determined.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_with_determined_expression_ce58974f.jpg"
+  },
+  {
+   "id": "elia_p_scared",
+   "file": "art-raw/elia_p_scared.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Scared_cartoon_girl_portrait_953514c2.jpg"
+  },
+  {
+   "id": "elia_p_proud",
+   "file": "art-raw/elia_p_proud.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Girl_posing_for_portrait_ae582064.jpg"
+  },
+  {
+   "id": "prof_idle",
+   "file": "art-raw/prof_idle.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Eccentric_inventor_standing_fidg#U2026_dbd2f24b.jpg"
+  },
+  {
+   "id": "prof_walk_1",
+   "file": "art-raw/prof_walk_1.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_walking_facing_right_0c4dd06e.jpg"
+  },
+  {
+   "id": "prof_walk_2",
+   "file": "art-raw/prof_walk_2.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_walking_in_side_view_6fb1375a.jpg"
+  },
+  {
+   "id": "prof_walk_3",
+   "file": "art-raw/prof_walk_3.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_walking_right_42f58697.jpg"
+  },
+  {
+   "id": "prof_walk_4",
+   "file": "art-raw/prof_walk_4.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_walking_right_side_view_e1a809ee.jpg"
+  },
+  {
+   "id": "prof_talk_open",
+   "file": "art-raw/prof_talk_open.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Eccentric_inventor_talking_with_#U2026_05eca79d.jpg"
+  },
+  {
+   "id": "prof_point",
+   "file": "art-raw/prof_point.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_pointing_right_b917cb2c.jpg"
+  },
+  {
+   "id": "prof_pickup",
+   "file": "art-raw/prof_pickup.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Eccentric_professor_crouching_an#U2026_ebcf1115.jpg"
+  },
+  {
+   "id": "prof_use",
+   "file": "art-raw/prof_use.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_fiddling_with_spanner_6af4aca9.jpg"
+  },
+  {
+   "id": "prof_think",
+   "file": "art-raw/prof_think.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Man_touching_moustache_looking_up_b1171d86.jpg"
+  },
+  {
+   "id": "prof_cheer",
+   "file": "art-raw/prof_cheer.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_jumping_with_arms_up_c9e8bac7.jpg"
+  },
+  {
+   "id": "prof_shocked",
+   "file": "art-raw/prof_shocked.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Eccentric_inventor_frozen_in_shock_6cfd1c39.jpg"
+  },
+  {
+   "id": "prof_panic",
+   "file": "art-raw/prof_panic.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_running_in_place_845fa713.jpg"
+  },
+  {
+   "id": "prof_p_manic",
+   "file": "art-raw/prof_p_manic.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Eccentric_inventor_smiling_portrait_896f368b.jpg"
+  },
+  {
+   "id": "prof_p_panicked",
+   "file": "art-raw/prof_p_panicked.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Panicked_professor_portrait_c762c378.jpg"
+  },
+  {
+   "id": "prof_p_proud",
+   "file": "art-raw/prof_p_proud.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_portrait_head_and_shou#U2026_60ad0b9d.jpg"
+  },
+  {
+   "id": "prof_p_sneaky",
+   "file": "art-raw/prof_p_sneaky.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_gesturing_sneakily_por#U2026_5ebf8a91.jpg"
+  },
+  {
+   "id": "prof_p_happy",
+   "file": "art-raw/prof_p_happy.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_Ignatius_Fizzwhistle_p#U2026_aab04b89.jpg"
+  },
+  {
+   "id": "prof_p_confused",
+   "file": "art-raw/prof_p_confused.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Confused_professor_portrait_82317d71.jpg"
+  },
+  {
+   "id": "machine_idle",
+   "file": "art-raw/machine_idle.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Time_machine_standing_calmly_5091bc75.jpg"
+  },
+  {
+   "id": "machine_glow",
+   "file": "art-raw/machine_glow.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Machine_glowing_with_swirling_en#U2026_fa48ce66.jpg"
+  },
+  {
+   "id": "machine_broken",
+   "file": "art-raw/machine_broken.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Machine_smoking_and_sparking_54907bb7.jpg"
+  },
+  {
+   "id": "crystal_red",
+   "file": "art-raw/crystal_red.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glowing_red_crystal_cartoon_51f94c45.jpg"
+  },
+  {
+   "id": "crystal_blue",
+   "file": "art-raw/crystal_blue.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glowing_blue_crystal_2997a6b3.jpg"
+  },
+  {
+   "id": "crystal_green",
+   "file": "art-raw/crystal_green.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glowing_green_crystal_cartoon_sp#U2026_89a63a77.jpg"
+  },
+  {
+   "id": "crystal_yellow",
+   "file": "art-raw/crystal_yellow.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glowing_yellow_crystal_sparkles_bd6f6dcb.jpg"
+  },
+  {
+   "id": "npc_pharaoh",
+   "file": "art-raw/npc_pharaoh.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Young_Pharaoh_folding_arms_7d956ed8.jpg"
+  },
+  {
+   "id": "npc_cat",
+   "file": "art-raw/npc_cat.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cat_sitting_with_gold_collar_7dbe1d47.jpg"
+  },
+  {
+   "id": "npc_mammoth",
+   "file": "art-raw/npc_mammoth.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Baby_mammoth_standing_ef09541b.jpg"
+  },
+  {
+   "id": "npc_captain",
+   "file": "art-raw/npc_captain.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Pirate_captain_smiling_with_hat_1c992d1c.jpg"
+  },
+  {
+   "id": "npc_parrot",
+   "file": "art-raw/npc_parrot.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Pirate_parrot_squawking_on_perch_b8c761cf.jpg"
+  },
+  {
+   "id": "npc_king",
+   "file": "art-raw/npc_king.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Short_king_wearing_crown_e832e6b0.jpg"
+  },
+  {
+   "id": "npc_jester",
+   "file": "art-raw/npc_jester.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Nervous_court_jester_standing_ac5ac7fb.jpg"
+  },
+  {
+   "id": "ui_panels",
+   "file": "art-raw/ui_panels.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_ui_elements_sheet_a056d6ff.jpg"
+  },
+  {
+   "id": "ui_bubbles",
+   "file": "art-raw/ui_bubbles.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Speech_bubbles_and_item_sheet_a92458e6.jpg"
+  },
+  {
+   "id": "ui_buttons",
+   "file": "art-raw/ui_buttons.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Three_button_styles_in_states_b06ab063.jpg"
+  },
+  {
+   "id": "ui_action_icons",
+   "file": "art-raw/ui_action_icons.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Four_round_adventure_game_buttons_74de076e.jpg"
+  },
+  {
+   "id": "ui_widgets",
+   "file": "art-raw/ui_widgets.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Game_UI_icon_sheet_7deac81e.jpg"
+  },
+  {
+   "id": "ui_topic_icons",
+   "file": "art-raw/ui_topic_icons.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Four_science_icons_displayed_bd538ec9.jpg"
+  },
+  {
+   "id": "ui_cursors",
+   "file": "art-raw/ui_cursors.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_cursor_set_items_db9bed7c.jpg"
+  },
+  {
+   "id": "ui_puzzle_tools",
+   "file": "art-raw/ui_puzzle_tools.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Items_displayed_in_neat_grid_8a6ee63b.jpg"
+  },
+  {
+   "id": "ui_logo_emblem",
+   "file": "art-raw/ui_logo_emblem.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Crystal_inside_clock_face_emblem_2ff6b212.jpg"
+  },
+  {
+   "id": "bg_lab_hub",
+   "file": "art-raw/bg_lab_hub.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Professor_cluttered_laboratory_i#U2026_29f4a182.jpg"
+  },
+  {
+   "id": "bg_lab_finale",
+   "file": "art-raw/bg_lab_finale.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Lab_after_chaos_time_portal_351bba1a.jpg"
+  },
+  {
+   "id": "bg_egypt_corridor",
+   "file": "art-raw/bg_egypt_corridor.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Dark_tomb_corridor_with_sunlight_1acf7df1.jpg"
+  },
+  {
+   "id": "bg_egypt_chamber",
+   "file": "art-raw/bg_egypt_chamber.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Tomb_chamber_with_tall_sarcophagus_710cfeff.jpg"
+  },
+  {
+   "id": "bg_ice_cave",
+   "file": "art-raw/bg_ice_cave.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glittering_ice_cave_with_doodles_ddaff909.jpg"
+  },
+  {
+   "id": "bg_ice_lake",
+   "file": "art-raw/bg_ice_lake.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Frozen_lake_with_snowy_hills_522425db.jpg"
+  },
+  {
+   "id": "bg_pirate_beach",
+   "file": "art-raw/bg_pirate_beach.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Desert_island_beach_with_palm_0bac2f99.jpg"
+  },
+  {
+   "id": "bg_pirate_deck",
+   "file": "art-raw/bg_pirate_deck.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Tilted_pirate_ship_deck_8df1e14b.jpg"
+  },
+  {
+   "id": "bg_castle_hall",
+   "file": "art-raw/bg_castle_hall.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Medieval_great_hall_interior_28153eb6.jpg"
+  },
+  {
+   "id": "bg_castle_yard",
+   "file": "art-raw/bg_castle_yard.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Sunny_castle_courtyard_with_ston#U2026_b8de5f06.jpg"
+  },
+  {
+   "id": "scr_title",
+   "file": "art-raw/scr_title.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Elia_and_Professor_with_machine_934a4f82.jpg"
+  },
+  {
+   "id": "scr_timeline_map",
+   "file": "art-raw/scr_timeline_map.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Rainbow_time_tunnel_with_portals_8a656924.jpg"
+  },
+  {
+   "id": "scr_ending",
+   "file": "art-raw/scr_ending.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Elia_and_Professor_waving_goodbye_4b3b65af.jpg"
+  },
+  {
+   "id": "fx_poof",
+   "file": "art-raw/fx_poof.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_smoke_poof_cloud_50cbd306.jpg"
+  },
+  {
+   "id": "fx_sparkle",
+   "file": "art-raw/fx_sparkle.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glittery_stars_and_sparkles_sheet_6a51065f.jpg"
+  },
+  {
+   "id": "fx_steam",
+   "file": "art-raw/fx_steam.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Four_steam_puffs_on_magenta_f89110c0.jpg"
+  },
+  {
+   "id": "fx_splash",
+   "file": "art-raw/fx_splash.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Water_droplet_and_splash_sheet_ff67fa4d.jpg"
+  },
+  {
+   "id": "fx_lightglow",
+   "file": "art-raw/fx_lightglow.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Yellow_glow_and_lens_flare_a7e444e6.jpg"
+  },
+  {
+   "id": "prop_lab_lamp",
+   "file": "art-raw/prop_lab_lamp.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Bright_desk_lamp_c25a184a.jpg"
+  },
+  {
+   "id": "prop_lab_candle",
+   "file": "art-raw/prop_lab_candle.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Lit_candle_86f26936.jpg"
+  },
+  {
+   "id": "prop_lab_torch",
+   "file": "art-raw/prop_lab_torch.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Lit_wall_torch_76cb3922.jpg"
+  },
+  {
+   "id": "prop_lab_glowjar",
+   "file": "art-raw/prop_lab_glowjar.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Jar_of_glowing_bugs_d031d154.jpg"
+  },
+  {
+   "id": "prop_lab_mirror",
+   "file": "art-raw/prop_lab_mirror.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Round_hand_mirror_shiny_32c8bcee.jpg"
+  },
+  {
+   "id": "prop_lab_moonposter",
+   "file": "art-raw/prop_lab_moonposter.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Poster_of_the_moon_f32b3a35.jpg"
+  },
+  {
+   "id": "prop_lab_blackboard",
+   "file": "art-raw/prop_lab_blackboard.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Blank_blackboard_on_an_easel_eb88087f.jpg"
+  },
+  {
+   "id": "prop_lab_crystalrack",
+   "file": "art-raw/prop_lab_crystalrack.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Empty_rack_with_four_slots_16496477.jpg"
+  },
+  {
+   "id": "prop_eg_mirror_bronze",
+   "file": "art-raw/prop_eg_mirror_bronze.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Bronze_hand_mirror_on_magenta_07f95163.jpg"
+  },
+  {
+   "id": "prop_eg_mirror_stand",
+   "file": "art-raw/prop_eg_mirror_stand.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Bronze_mirror_on_adjustable_stand_8cc02222.jpg"
+  },
+  {
+   "id": "prop_eg_sandstone",
+   "file": "art-raw/prop_eg_sandstone.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Sandstone_block_on_magenta_backg#U2026_5747dedc.jpg"
+  },
+  {
+   "id": "prop_eg_papyrus",
+   "file": "art-raw/prop_eg_papyrus.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Papyrus_scroll_illustration_7247f12c.jpg"
+  },
+  {
+   "id": "prop_eg_goldmask",
+   "file": "art-raw/prop_eg_goldmask.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Gold_funerary_mask_1fa58718.jpg"
+  },
+  {
+   "id": "prop_eg_claypot",
+   "file": "art-raw/prop_eg_claypot.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Clay_pot_rendered_in_cartoon_b3d90f09.jpg"
+  },
+  {
+   "id": "prop_eg_holecard",
+   "file": "art-raw/prop_eg_holecard.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cardboard_card_with_round_hole_ef5e54f3.jpg"
+  },
+  {
+   "id": "prop_eg_periscope",
+   "file": "art-raw/prop_eg_periscope.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Tube_periscope_with_angled_mirrors_d3f64989.jpg"
+  },
+  {
+   "id": "prop_eg_torch_unlit",
+   "file": "art-raw/prop_eg_torch_unlit.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Unlit_torch_e7619fdf.jpg"
+  },
+  {
+   "id": "prop_eg_guardwall",
+   "file": "art-raw/prop_eg_guardwall.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Stone_wall_with_spear_tip_6297226a.jpg"
+  },
+  {
+   "id": "prop_eg_target",
+   "file": "art-raw/prop_eg_target.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Glowing_carved_sun_symbol_target_c0ac3286.jpg"
+  },
+  {
+   "id": "prop_eg_sarcophagus",
+   "file": "art-raw/prop_eg_sarcophagus.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Decorated_sarcophagus_standing_u#U2026_68dba980.jpg"
+  },
+  {
+   "id": "prop_ice_block",
+   "file": "art-raw/prop_ice_block.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_ice_block_with_battery_cc65cb71.jpg"
+  },
+  {
+   "id": "prop_ice_firepit",
+   "file": "art-raw/prop_ice_firepit.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Campfire_pit_with_flames_24085d07.jpg"
+  },
+  {
+   "id": "prop_ice_hotspring",
+   "file": "art-raw/prop_ice_hotspring.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Steaming_hot_spring_pool_1d2656b8.jpg"
+  },
+  {
+   "id": "prop_ice_thermometer",
+   "file": "art-raw/prop_ice_thermometer.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Large_thermometer_with_tick_marks_52b16466.jpg"
+  },
+  {
+   "id": "prop_ice_battery",
+   "file": "art-raw/prop_ice_battery.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Chunky_cartoon_battery_e203def7.jpg"
+  },
+  {
+   "id": "prop_ice_butter",
+   "file": "art-raw/prop_ice_butter.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Block_of_butter_e6a86586.jpg"
+  },
+  {
+   "id": "prop_ice_wax",
+   "file": "art-raw/prop_ice_wax.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Candle_wax_on_plain_background_cb77fdb4.jpg"
+  },
+  {
+   "id": "prop_ice_chocolate",
+   "file": "art-raw/prop_ice_chocolate.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Chocolate_bar_7030c8fd.jpg"
+  },
+  {
+   "id": "prop_ice_ironbar",
+   "file": "art-raw/prop_ice_ironbar.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Iron_bar_58dbc844.jpg"
+  },
+  {
+   "id": "prop_ice_icecube",
+   "file": "art-raw/prop_ice_icecube.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Ice_cube_on_magenta_background_b782135f.jpg"
+  },
+  {
+   "id": "prop_ice_pot",
+   "file": "art-raw/prop_ice_pot.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cooking_pot_over_flames_dc3b087a.jpg"
+  },
+  {
+   "id": "prop_ice_particles_solid",
+   "file": "art-raw/prop_ice_particles_solid.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_particle_diagram_in_box_e837399d.jpg"
+  },
+  {
+   "id": "prop_ice_particles_liquid",
+   "file": "art-raw/prop_ice_particles_liquid.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_particle_diagram_in_box_8d05e065.jpg"
+  },
+  {
+   "id": "prop_ice_particles_gas",
+   "file": "art-raw/prop_ice_particles_gas.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cartoon_particle_diagram_in_box_bf0b4df1.jpg"
+  },
+  {
+   "id": "prop_pi_washline",
+   "file": "art-raw/prop_pi_washline.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Washing_line_between_two_poles_f2085a86.jpg"
+  },
+  {
+   "id": "prop_pi_shirt_wet",
+   "file": "art-raw/prop_pi_shirt_wet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Wet_shirt_341bbb51.jpg"
+  },
+  {
+   "id": "prop_pi_shirt_dry",
+   "file": "art-raw/prop_pi_shirt_dry.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Dry_fluffy_shirt_163c5661.jpg"
+  },
+  {
+   "id": "prop_pi_sun",
+   "file": "art-raw/prop_pi_sun.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Smiling_cartoon_sun_fe062323.jpg"
+  },
+  {
+   "id": "prop_pi_shadetree",
+   "file": "art-raw/prop_pi_shadetree.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Palm_tree_with_deep_shade_f6918116.jpg"
+  },
+  {
+   "id": "prop_pi_bowl",
+   "file": "art-raw/prop_pi_bowl.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Big_bowl_7d2f539f.jpg"
+  },
+  {
+   "id": "prop_pi_plasticsheet",
+   "file": "art-raw/prop_pi_plasticsheet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Water_droplets_on_plastic_sheet_e7c0f25a.jpg"
+  },
+  {
+   "id": "prop_pi_cup",
+   "file": "art-raw/prop_pi_cup.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Tin_cup_illustration_9eb82ab4.jpg"
+  },
+  {
+   "id": "prop_pi_bucket_seawater",
+   "file": "art-raw/prop_pi_bucket_seawater.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Bucket_of_blue_seawater_e9182da4.jpg"
+  },
+  {
+   "id": "prop_pi_salt",
+   "file": "art-raw/prop_pi_salt.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Pile_of_white_salt_crystals_8cccc444.jpg"
+  },
+  {
+   "id": "prop_pi_raintank",
+   "file": "art-raw/prop_pi_raintank.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Empty_rain_barrel_fc5e90b0.jpg"
+  },
+  {
+   "id": "prop_pi_volcano",
+   "file": "art-raw/prop_pi_volcano.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Island_volcano_with_cloud_40659dd8.jpg"
+  },
+  {
+   "id": "prop_pi_cloud_storm",
+   "file": "art-raw/prop_pi_cloud_storm.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Storm_cloud_floating_af613d07.jpg"
+  },
+  {
+   "id": "prop_pi_windswirl",
+   "file": "art-raw/prop_pi_windswirl.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Wind_gust_blowing_a18d1b57.jpg"
+  },
+  {
+   "id": "prop_pi_rain",
+   "file": "art-raw/prop_pi_rain.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cloud_raining_981e40dc.jpg"
+  },
+  {
+   "id": "prop_pi_hail",
+   "file": "art-raw/prop_pi_hail.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cloud_dropping_hailstones_13a6393b.jpg"
+  },
+  {
+   "id": "prop_pi_snow",
+   "file": "art-raw/prop_pi_snow.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cloud_with_falling_snowflakes_7381c05c.jpg"
+  },
+  {
+   "id": "prop_pi_sleet",
+   "file": "art-raw/prop_pi_sleet.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Cloud_dropping_sleet_e9b15ebc.jpg"
+  },
+  {
+   "id": "prop_pi_cycle_evaporation",
+   "file": "art-raw/prop_pi_cycle_evaporation.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Water_rising_from_sea_d64d6a9a.jpg"
+  },
+  {
+   "id": "prop_pi_cycle_condensation",
+   "file": "art-raw/prop_pi_cycle_condensation.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Vapour_cooling_into_cloud_0bf64c20.jpg"
+  },
+  {
+   "id": "prop_pi_cycle_precipitation",
+   "file": "art-raw/prop_pi_cycle_precipitation.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Rain_falling_on_hill_254c1cc9.jpg"
+  },
+  {
+   "id": "prop_pi_cycle_collection",
+   "file": "art-raw/prop_pi_cycle_collection.jpg",
+   "width": 1344,
+   "height": 756,
+   "source": "Water_running_down_hill_f350b9d0.jpg"
+  },
+  {
+   "id": "prop_ca_theatre",
+   "file": "art-raw/prop_ca_theatre.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Wooden_shadow-puppet_theatre_dis#U2026_5ced1fcb.jpg"
+  },
+  {
+   "id": "prop_ca_puppet_knight",
+   "file": "art-raw/prop_ca_puppet_knight.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Cardboard_knight_puppet_on_stick_40679eec.jpg"
+  },
+  {
+   "id": "prop_ca_puppet_dragon",
+   "file": "art-raw/prop_ca_puppet_dragon.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Cardboard_dragon_puppet_on_stick_5aabcf2d.jpg"
+  },
+  {
+   "id": "prop_ca_lamp",
+   "file": "art-raw/prop_ca_lamp.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Bright_oil_lamp_04910f4f.jpg"
+  },
+  {
+   "id": "prop_ca_curtain_opaque",
+   "file": "art-raw/prop_ca_curtain_opaque.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Thick_velvet_curtain_3b334823.jpg"
+  },
+  {
+   "id": "prop_ca_curtain_net",
+   "file": "art-raw/prop_ca_curtain_net.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Translucent_net_curtain_hanging_8d9b6ea0.jpg"
+  },
+  {
+   "id": "prop_ca_window_clear",
+   "file": "art-raw/prop_ca_window_clear.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Clear_glass_window_0b90a944.jpg"
+  },
+  {
+   "id": "prop_ca_window_stained",
+   "file": "art-raw/prop_ca_window_stained.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Stained-glass_window_in_colours_6a18283e.jpg"
+  },
+  {
+   "id": "prop_ca_brick_red",
+   "file": "art-raw/prop_ca_brick_red.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Red_brick_2fd71079.jpg"
+  },
+  {
+   "id": "prop_ca_cloth_white",
+   "file": "art-raw/prop_ca_cloth_white.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Folded_white_cloth_d14842d1.jpg"
+  },
+  {
+   "id": "prop_ca_cloth_black",
+   "file": "art-raw/prop_ca_cloth_black.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Folded_black_cloth_faeda919.jpg"
+  },
+  {
+   "id": "prop_ca_sundial",
+   "file": "art-raw/prop_ca_sundial.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Stone_sundial_with_pointed_gnomon_8cf287eb.jpg"
+  },
+  {
+   "id": "prop_ca_lightmeter",
+   "file": "art-raw/prop_ca_lightmeter.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Cartoon_light_meter_with_dial_db3eba1e.jpg"
+  },
+  {
+   "id": "prop_ca_sconce",
+   "file": "art-raw/prop_ca_sconce.jpg",
+   "width": 1376,
+   "height": 768,
+   "source": "Wall_torch_bracket_e92b1bee.jpg"
+  }
+ ],
+ "missing": [
+  {
+   "id": "elia_laugh",
+   "file": "art-raw/elia_laugh.jpg",
+   "status": "not generated (skipped by owner)"
+  }
+ ]
+}
