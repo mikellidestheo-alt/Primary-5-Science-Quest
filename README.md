@@ -29,6 +29,10 @@ coverage and art checks first, so a broken build never goes live).
 One-time setup in the repo on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 The game then lives at `https://<owner>.github.io/Primary-5-Science-Quest/`.
 
+Full screen: the game goes full screen on the first tap (browsers don't allow it without a tap) and has a ⛶ button on the
+title screen and in the top bar to switch it on/off. iPad Safari supports this; iPhone Safari doesn't, so there (or if the
+button is blocked) use Add to Home Screen, which launches the game full screen.
+
 On an iPad: open that link in Safari, tap Share → **Add to Home Screen**. It then opens full-screen like an app
 (landscape). Sound starts after the first tap (an iPad rule). Progress is saved per device, so use the same
 device/browser each time. The ring/silent switch on an iPad can mute web audio.

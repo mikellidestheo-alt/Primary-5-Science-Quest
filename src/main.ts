@@ -7,6 +7,7 @@ import { W, H } from './config';
 import { loadManifest } from './assets';
 import { layoutUI } from './ui/stage';
 import { sound } from './systems/audio';
+import { fullscreen } from './systems/fullscreen';
 import { Boot } from './scenes/Boot';
 import { Title } from './scenes/Title';
 import { MapScene } from './scenes/Map';
@@ -33,6 +34,8 @@ async function start() {
   window.addEventListener('resize', () => setTimeout(relayout, 50));
   window.addEventListener('orientationchange', () => setTimeout(relayout, 300));
   setTimeout(relayout, 0); setTimeout(relayout, 300);
+  fullscreen.autoOnFirstTap();
+  fullscreen.onChange(() => { [50, 250, 600].forEach(t => setTimeout(() => { game.scale.refresh(); relayout(); }, t)); document.querySelectorAll('[data-a=fs]').forEach(b => { b.textContent = fullscreen.isOn ? '🡼' : '⛶'; }); });
   const unlock = () => { sound.unlock(); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
   window.addEventListener('pointerdown', unlock); window.addEventListener('keydown', unlock);
   // test / debug hooks (used by tests/e2e.mjs)

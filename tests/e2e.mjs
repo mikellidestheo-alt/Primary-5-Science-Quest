@@ -69,6 +69,7 @@ async function solve(page, task) {
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await page.addInitScript(() => localStorage.setItem('elia-time-wobble-v1-fs', 'off'));   // no auto full screen: the test resizes the window
   page.on('console', m => { const x = m.text(); if (m.type() === 'error' || /missing asset/.test(x)) errors.push(x); });
   page.on('pageerror', e => errors.push('PAGEERR ' + e.message));
   await page.goto(BASE); await page.waitForFunction(() => window.__game?.scene.getScenes(true).some(s => s.scene.key === 'Title'), null, { timeout: 30000 });

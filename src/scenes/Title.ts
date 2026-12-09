@@ -3,7 +3,8 @@ import { layer, h } from '../ui/stage';
 import { sound } from '../systems/audio';
 import { save } from '../systems/save';
 import { openParent } from '../ui/parent';
-import { hud } from '../ui/hud';
+import { hud, toast } from '../ui/hud';
+import { fullscreen } from '../systems/fullscreen';
 import { W, H } from '../config';
 
 export class Title extends Phaser.Scene {
@@ -26,6 +27,7 @@ export class Title extends Phaser.Scene {
         <button class="btn purple" data-a="book">📓 Notebook</button>
         <button class="btn" data-a="parent">👪 Parent</button>
       </div>
+      ${fullscreen.standalone ? '' : `<button class="btn round" data-a="fs" title="Full screen" style="position:absolute;left:16px;top:14px">${fullscreen.isOn ? '🡼' : '⛶'}</button>`}
       <div style="position:absolute;right:16px;top:12px;font:500 18px var(--body-font);color:#fff;text-shadow:0 2px 0 #000">Primary 5 Science: Light · States of Matter · Shadows</div>`;
     root.appendChild(this.ui);
     this.ui.addEventListener('click', async e => {
@@ -34,6 +36,7 @@ export class Title extends Phaser.Scene {
       const a = b.dataset.a;
       if (a === 'play') this.play();
       else if (a === 'new') { if (confirm('Start again from the beginning? This erases saved progress.')) { save.reset(); this.play(); } }
+      else if (a === 'fs') { const m = await fullscreen.toggle(); if (m) toast(m); }
       else if (a === 'book') (await import('../ui/notebook')).openNotebook();
       else if (a === 'parent') openParent(() => this.scene.restart());
     });
