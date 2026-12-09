@@ -21,6 +21,18 @@ Works with touch (iPad / phone, landscape) and mouse. Progress is saved in the b
 * **Parent view**: button on the title screen (or open `/?parent`). Shows mastery per revision note and weak spots; can reset progress.
 * Stars per task: 3 = no wrong answers and no hints.
 
+## Put it online (GitHub Pages)
+
+`.github/workflows/pages.yml` builds and publishes the game on every push to `main` (it runs the unit tests,
+coverage and art checks first, so a broken build never goes live).
+
+One-time setup in the repo on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The game then lives at `https://<owner>.github.io/Primary-5-Science-Quest/`.
+
+On an iPad: open that link in Safari, tap Share → **Add to Home Screen**. It then opens full-screen like an app
+(landscape). Sound starts after the first tap (an iPad rule). Progress is saved per device, so use the same
+device/browser each time. The ring/silent switch on an iPad can mute web audio.
+
 ## Scripts
 
 | command | what it does |

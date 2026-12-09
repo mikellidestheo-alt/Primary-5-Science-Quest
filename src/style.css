@@ -36,7 +36,7 @@ body { font-family: var(--body-font); color: var(--ink); touch-action: manipulat
 #ui img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
 
 #rotate-hint { display: none; position: fixed; inset: 0; z-index: 99; background: #1b1330ee; color: #fff; font: 700 28px var(--body-font); text-align: center; align-items: center; justify-content: center; }
-@media (orientation: portrait) and (max-width: 700px) { #rotate-hint { display: flex; } }
+@media (orientation: portrait) { #rotate-hint { display: flex; } }
 
 /* ------------------------------------------------------------ buttons */
 .btn {
