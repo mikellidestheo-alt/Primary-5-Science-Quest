@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { ASSETS } from '../assets';
+import { ASSETS, RIGS, RigInfo } from '../assets';
 import { sound } from '../systems/audio';
 
 export type CharId = 'elia' | 'prof';
@@ -20,12 +20,42 @@ export class Character {
   private emoteTimer?: Phaser.Time.TimerEvent;
   private busy = false;
   private walkIdx = 0;
+  /** cut-out walk rig (body + two swinging legs); falls back to swapping walk frames when absent */
+  private rig?: { c: Phaser.GameObjects.Container; legb: Phaser.GameObjects.Image; legf: Phaser.GameObjects.Image; info: RigInfo; phase: number };
 
   constructor(private scene: Phaser.Scene, readonly id: CharId, x: number, y: number, floor: [number, number], baseH = 270) {
     this.baseH = baseH; this.floor = floor;
     this.shadow = scene.add.ellipse(x, y, 120, 26, 0x000000, 0.28);
     this.sprite = scene.add.image(x, y, `${id}_idle`);
     this.applyPose('idle'); this.place(x, y); this.startIdle();
+    this.buildRig();
+  }
+
+  private buildRig() {
+    const info = RIGS[this.id];
+    if (!info || !['body', 'legb', 'legf'].every(n => this.scene.textures.exists(`${this.id}_rig_${n}`))) return;
+    const mk = (n: 'body' | 'legb' | 'legf') => {
+      const p = info.pieces[n]; const img = this.scene.add.image(0, 0, `${this.id}_rig_${n}`);
+      if (p.px === undefined || p.py === undefined) img.setOrigin(0, 0).setPosition(p.x - info.footX, p.y - info.footY);
+      else img.setOrigin((p.px - p.x) / img.width, (p.py - p.y) / img.height).setPosition(p.px - info.footX, p.py - info.footY);  // pivot = hip
+      return img;
+    };
+    const legb = mk('legb'), legf = mk('legf'), body = mk('body');
+    const c = this.scene.add.container(this.x, this.y, [legb, legf, body]).setVisible(false);
+    this.rig = { c, legb, legf, info, phase: 0 };
+  }
+
+  /** pose the rig: the legs swing in opposite directions and swap over each step; the body rises as they pass,
+   *  using the lift table so the lowest foot stays on the floor */
+  private placeRig(x: number, y: number) {
+    const r = this.rig!; const s = this.scaleFor('walk', y); const k = (1 - Math.cos(r.phase)) / 2;
+    r.legb.setAngle(-r.info.spread * k); r.legf.setAngle(r.info.spread * k);
+    const L = r.info.lift; const i = ((Math.round((r.phase / (2 * Math.PI)) * L.length) % L.length) + L.length) % L.length;
+    r.c.setPosition(x, y + L[i] * s).setScale(this.facing * s, s).setDepth(y);
+  }
+  private showRig(on: boolean) {
+    if (!this.rig) return;
+    this.rig.c.setVisible(on); this.sprite.setVisible(!on);
   }
 
   get x() { return this.sprite.x; }
@@ -64,7 +94,7 @@ export class Character {
 
   private stopWalk() {
     this.walking?.stop(); this.walking = null; this.frameTimer?.remove(); this.frameTimer = undefined;
-    this.scene.tweens.killTweensOf(this.sprite);
+    this.scene.tweens.killTweensOf(this.sprite); this.showRig(false);
   }
 
   /** walk to a stage position, resolves on arrival (or when interrupted) */
@@ -78,15 +108,25 @@ export class Character {
     const start = { x: this.x, y: this.y };
     return new Promise(res => {
       this.walkIdx = 0; this.applyPose('walk_1');
-      this.frameTimer = this.scene.time.addEvent({ delay: 120, loop: true, callback: () => {
+      const rig = this.rig;
+      if (rig) { rig.phase = 0; this.showRig(true); this.placeRig(start.x, start.y); }
+      else this.frameTimer = this.scene.time.addEvent({ delay: 120, loop: true, callback: () => {
         this.walkIdx = (this.walkIdx + 1) % 4; this.applyPose('walk_' + WALK[this.walkIdx]);
         if (this.walkIdx % 2 === 0) sound.step();
       } });
-      const t = { v: 0 };
+      const t = { v: 0 }; let lx = start.x, ly = start.y;
       this.walking = this.scene.tweens.add({
         targets: t, v: 1, duration: (dist / speed) * 1000, ease: 'Sine.inOut',
         onUpdate: () => {
           const px = start.x + (x - start.x) * t.v; const py = start.y + (y - start.y) * t.v;
+          if (rig) {
+            // one step (half a leg cycle) per stride length travelled, so the planted foot doesn't skate
+            const before = Math.floor(rig.phase / Math.PI);
+            rig.phase += (Math.hypot(px - lx, py - ly) / (rig.info.stride * this.scaleFor('walk', py))) * Math.PI; lx = px; ly = py;
+            if (Math.floor(rig.phase / Math.PI) !== before) sound.step();
+            this.place(px, py); this.placeRig(px, py);
+            return;
+          }
           const bob = Math.abs(Math.sin(t.v * dist / 38)) * 7;
           this.place(px, py); this.sprite.y = py - bob;
         },
@@ -123,5 +163,5 @@ export class Character {
     if (!this.busy) { this.setPose('idle'); if (wasTalking) this.startIdle(); }
   }
 
-  destroy() { this.stopWalk(); this.talkEnd(); this.idleTween?.stop(); this.sprite.destroy(); this.shadow.destroy(); }
+  destroy() { this.stopWalk(); this.talkEnd(); this.idleTween?.stop(); this.sprite.destroy(); this.shadow.destroy(); this.rig?.c.destroy(); }
 }

@@ -1804,5 +1804,53 @@
   "ox": 0.5,
   "oy": 0.5,
   "w": 164
+ },
+ "elia_rig_body": {
+  "file": "assets/char/elia_rig_body.webp",
+  "kind": "char",
+  "w": 260,
+  "h": 475,
+  "ox": 0,
+  "oy": 0
+ },
+ "elia_rig_legb": {
+  "file": "assets/char/elia_rig_legb.webp",
+  "kind": "char",
+  "w": 150,
+  "h": 212,
+  "ox": 0,
+  "oy": 0
+ },
+ "elia_rig_legf": {
+  "file": "assets/char/elia_rig_legf.webp",
+  "kind": "char",
+  "w": 140,
+  "h": 206,
+  "ox": 0,
+  "oy": 0
+ },
+ "prof_rig_body": {
+  "file": "assets/char/prof_rig_body.webp",
+  "kind": "char",
+  "w": 377,
+  "h": 556,
+  "ox": 0,
+  "oy": 0
+ },
+ "prof_rig_legb": {
+  "file": "assets/char/prof_rig_legb.webp",
+  "kind": "char",
+  "w": 231,
+  "h": 214,
+  "ox": 0,
+  "oy": 0
+ },
+ "prof_rig_legf": {
+  "file": "assets/char/prof_rig_legf.webp",
+  "kind": "char",
+  "w": 187,
+  "h": 219,
+  "ox": 0,
+  "oy": 0
  }
 }

@@ -56,7 +56,7 @@ src/puzzles/     reusable puzzle components + logic.ts (tested science maths)
 src/scenes/      Boot, Title, Map, Room (all chapters), Ending
 src/rig/         Character: pose-swap + tween animation (walk cycle, talk, emotes)
 src/ui/          dialogue, HUD, task panel (hints/stars), notebook, parent view
-tools/           process_art.py, make_loops.py (music), check-coverage.ts, check-art.mjs
+tools/           process_art.py, make_legs.py (walk rig), make_loops.py (music), check-coverage.ts, check-art.mjs
 art-prompts/     the prompts used to generate the art (MASTER_PROMPT.md, manifest.json)
 audio-prompts/   the prompts used to generate the music
 ```
@@ -72,6 +72,7 @@ audio-prompts/   the prompts used to generate the music
 * Music: `public/assets/audio/music/music_<title|lab|map|egypt|ice|pirate|castle|finale>.mp3` loops per era;
   `stinger_task_win / chapter_clear / game_complete.mp3` are one-shots. Any missing file falls back to a built-in synth tune.
 * `python3 tools/make_loops.py <raw_dir> public/assets/audio/music` rebuilds seamless loops from raw songs
+* `python3 tools/make_legs.py` cuts `elia_walk_1` / `prof_walk_1` into body + two legs (`*_rig_*.webp` and `assets/rigs.json`), so the characters walk with legs that swing from the hip. Re-run it if the walk art changes; `--preview DIR` renders a test strip. Without `rigs.json` the game falls back to swapping the walk frames.
   (`Track1..8.mp3` in era order + `Gold.mp3`, which is cut into the three stingers).
 * No voice acting: dialogue is subtitled with cartoon mumble blips. (`voice.ts` hook intentionally not shipped yet.)
 
