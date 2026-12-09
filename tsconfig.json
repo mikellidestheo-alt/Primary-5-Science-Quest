@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "tools/*.ts", "tests/*.ts"]
+  "include": ["src"]
 }
