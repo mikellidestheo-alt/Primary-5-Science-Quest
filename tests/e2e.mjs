@@ -15,7 +15,13 @@ async function solve(page, task) {
   const P = task.puzzle; const t = P.type;
   const click = async (sel, text) => { const l = text ? page.locator(sel, { hasText: new RegExp('^\\s*' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }) : page.locator(sel); await l.first().click(); };
   const check = () => page.click('[data-a=check]');
-  const quiz = async (qs) => { for (const q of qs) { await page.locator('.opt', { hasText: q.options[q.answer] }).first().click(); await page.locator('button', { hasText: /Next|Finish/ }).first().click(); } };
+  const quiz = async (qs) => { for (const q of qs) {
+    await page.locator('.opt', { hasText: q.options[q.answer] }).first().click();
+    // a real player can only tap what they can SEE: Next/Finish must sit fully inside the panel body, not clipped below it
+    const nb = page.locator('button', { hasText: /Next|Finish/ }).first();
+    const vis = await page.evaluate(() => { const b = [...document.querySelectorAll('.pz-body button')].find(x => /Next|Finish/.test(x.textContent)); const body = document.querySelector('.pz-body').getBoundingClientRect(); if (!b) return null; const r = b.getBoundingClientRect(); return { top: r.top - body.top, bottom: body.bottom - r.bottom, right: body.right - r.right }; });
+    if (!vis || vis.top < -1 || vis.bottom < -1 || vis.right < -1) { failures++; console.error(`FAIL ${task.id}: Next button not fully visible after "${q.q.slice(0, 40)}"`, JSON.stringify(vis)); }
+    await nb.click(); } };
   if (t === 'quiz') { await quiz(P.questions); if (P.mode === 'test') await page.locator('button', { hasText: 'Continue' }).click(); }
   else if (t === 'sortDrag') {
     for (const it of P.items) { await page.locator(`.tray .card[data-id="${it.id}"]`).click(); await page.locator(`.bucket[data-id="${it.bucket}"] h4`).click(); }
@@ -152,8 +158,9 @@ async function solve(page, task) {
   await page.waitForFunction(() => window.__eliaDebug.save.data.crystals.includes('egypt'), null, { timeout: 15000 });
   ok(true, 'egypt chapter complete -> crystal awarded');
   await page.waitForSelector('.dlg', { timeout: 6000 });
-  await page.waitForTimeout(1500);
-  ok(/One down, three to go/.test(await page.locator('.dlg .txt').first().textContent().catch(() => '')), 'first crystal gets the "one down" line');
+  // the line is typed out letter by letter, so wait for it rather than guessing a delay
+  const oneDown = await page.waitForFunction(() => /One down, three to go/.test(document.querySelector('.dlg .txt')?.textContent || ''), null, { timeout: 8000 }).then(() => true, () => false);
+  ok(oneDown, 'first crystal gets the "one down" line');
   await skipDlg();
   await page.waitForFunction(() => window.__game.scene.getScenes(true).some(s => s.scene.key === 'Map'), null, { timeout: 15000 });
 

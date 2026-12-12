@@ -27,8 +27,11 @@ export function mountQuiz(root: HTMLElement, o: QuizOpts, api: PuzzleApi) {
     if (q.img) body.appendChild(Object.assign(el('img'), { src: url(q.img) }) as HTMLImageElement), (body.firstChild as HTMLElement).style.cssText = 'height:150px;object-fit:contain';
     const col = el('div', ''); col.style.flex = '1';
     col.appendChild(el('div', '', `<div style="font:600 27px/1.25 var(--body-font);margin:6px 0">${q.q}</div>`));
-    const feedback = el('div', ''); feedback.style.cssText = 'font:500 21px/1.3 var(--body-font);margin-top:6px;min-height:30px';
-    const nextWrap = el('div', ''); nextWrap.style.cssText = 'text-align:right;margin-top:4px';
+    // explanation and Next share one row, so a long explanation can never push the button out of the panel
+    const foot = el('div', ''); foot.style.cssText = 'display:flex;align-items:center;gap:14px;margin-top:6px;min-height:30px';
+    const feedback = el('div', ''); feedback.style.cssText = 'font:500 21px/1.3 var(--body-font);flex:1;min-width:0';
+    const nextWrap = el('div', ''); nextWrap.style.cssText = 'flex:none';
+    foot.append(feedback, nextWrap);
     let answered = false; let firstTry = true;
     const btns = order.map(o2 => {
       const b = el('button', 'opt', o2.t);
@@ -41,6 +44,7 @@ export function mountQuiz(root: HTMLElement, o: QuizOpts, api: PuzzleApi) {
           if (test) sound.click();
           const n = el('button', 'btn green small', idx + 1 >= qs.length ? 'Finish ▶' : 'Next ▶'); n.onclick = () => { idx++; render(); };
           nextWrap.appendChild(n);
+          n.scrollIntoView?.({ block: 'nearest' });   // belt and braces: never leave the button out of sight
         } else {
           b.classList.add('wrong'); b.disabled = true;
           if (test) { firstTry = false; save.recordAnswer([q.ref], false); api.mark(false, []); sound.click(); feedback.textContent = 'Not that one — try again.'; }
@@ -51,7 +55,7 @@ export function mountQuiz(root: HTMLElement, o: QuizOpts, api: PuzzleApi) {
     });
     // answers in a 2x2 grid so all four, the feedback and the Next button fit without scrolling
     const grid = el('div', 'opt-grid'); btns.forEach(b => grid.appendChild(b));
-    col.appendChild(grid); col.appendChild(feedback); col.appendChild(nextWrap);
+    col.appendChild(grid); col.appendChild(foot);
     body.appendChild(col); wrap.append(head, body);
   };
 

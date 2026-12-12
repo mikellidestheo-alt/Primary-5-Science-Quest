@@ -83,7 +83,8 @@ export const particleSlider: PuzzleFactory = (root, p, api) => {
       });
       area.appendChild(row);
     } else {
-      ctrl.style.display = 'none'; api.hideCheck(); goalTxt.textContent = '';
+      // the quiz gets the whole panel: the particle box is no longer needed and its column squeezed the Next button out of view
+      ctrl.style.display = 'none'; api.hideCheck(); goalTxt.textContent = ''; goalTxt.style.display = 'none'; left.style.display = 'none';
       mountQuiz(area, { questions: p.finalQuiz, heading: 'Big idea' }, api);
     }
   };
