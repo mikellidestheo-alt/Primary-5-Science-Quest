@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { ASSETS, url, has } from '../assets';
 import { W, H } from '../config';
 import { layer, h } from '../ui/stage';
+import { queue, roomTextures, warm } from '../systems/preload';
 import { uiState, wait } from '../ui/state';
 import { dialogue, Line } from '../ui/dialogue';
 import { hud, toast, banner, CRYSTALS } from '../ui/hud';
@@ -35,9 +36,16 @@ export class Room extends Phaser.Scene {
 
   private get chapter() { return this.data0.chapter === 'lab' ? null : this.data0.chapter === 'finale' ? null : CHAPTERS[this.data0.chapter]; }
 
-  create() {
+  preload() {
     const c = this.data0.chapter;
     this.room = c === 'lab' ? LAB_ROOM : c === 'finale' ? FINALE_ROOM : CHAPTERS[c].rooms[this.data0.room];
+    queue(this, roomTextures(this.room));
+  }
+
+  create() {
+    const c = this.data0.chapter;
+    const art: Record<string, string> = { egypt: 'eg', ice: 'ice', pirate: 'pi', castle: 'ca' };
+    warm(new RegExp(`^((elia|prof)_p_|act_|w_|prop_${art[c] ?? 'lab'}_)`));
     this.add.image(W / 2, H / 2, this.room.bg).setDisplaySize(W, H).setDepth(-10);
     this.cameras.main.fadeIn(350);
     sound.music(this.room.music as any);

@@ -7,10 +7,12 @@ import { hud } from '../ui/hud';
 import { dialogue } from '../ui/dialogue';
 import { TASKS } from '../data/tasks';
 import { W, H } from '../config';
+import { queue } from '../systems/preload';
 
 export class Ending extends Phaser.Scene {
   private ui?: HTMLElement;
   constructor() { super('Ending'); }
+  preload() { queue(this, ['scr_ending']); }
   create() {
     hud.hide();
     this.add.image(W / 2, H / 2, 'scr_ending').setDisplaySize(W, H);

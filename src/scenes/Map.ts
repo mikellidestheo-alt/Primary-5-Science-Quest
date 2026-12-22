@@ -7,11 +7,14 @@ import { dialogue } from '../ui/dialogue';
 import { openNotebook } from '../ui/notebook';
 import { CHAPTERS, CHAPTER_ORDER } from '../data/chapters';
 import { W, H } from '../config';
+import { queue, warm } from '../systems/preload';
 
 export class MapScene extends Phaser.Scene {
   private ui?: HTMLElement;
   constructor() { super('Map'); }
+  preload() { queue(this, ['scr_timeline_map']); }
   create() {
+    warm(/^(elia|prof)_p_/);
     this.add.image(W / 2, H / 2, 'scr_timeline_map').setDisplaySize(W, H);
     this.cameras.main.fadeIn(400);
     sound.music('map');
