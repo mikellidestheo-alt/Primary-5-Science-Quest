@@ -28,7 +28,8 @@ export class Title extends Phaser.Scene {
         <button class="btn" data-a="parent">👪 Parent</button>
       </div>
       ${fullscreen.standalone ? '' : `<button class="btn round" data-a="fs" title="Full screen" style="position:absolute;left:16px;top:14px">${fullscreen.isOn ? '🡼' : '⛶'}</button>`}
-      <div style="position:absolute;right:16px;top:12px;font:500 18px var(--body-font);color:#fff;text-shadow:0 2px 0 #000">Primary 5 Science: Light · States of Matter · Shadows</div>`;
+      <div style="position:absolute;right:16px;top:12px;font:500 18px var(--body-font);color:#fff;text-shadow:0 2px 0 #000">Primary 5 Science: Light · States of Matter · Shadows</div>
+      <a href="https://historygamesroom.com/games/elia-and-the-time-wobble" style="pointer-events:auto;position:absolute;right:10px;bottom:8px;padding:10px;font:500 18px var(--body-font);color:#fff;text-shadow:0 2px 0 #000">About this game</a>`;
     root.appendChild(this.ui);
     this.ui.addEventListener('click', async e => {
       const b = (e.target as HTMLElement).closest('button'); if (!b) return;
